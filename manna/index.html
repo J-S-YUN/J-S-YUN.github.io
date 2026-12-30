@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3ECFB">
+<meta name="description" content="열 때마다 새로운 우리말성경 한 구절을 만나 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="2027 말씀 만나">
+<meta property="og:title" content="2027 말씀 만나">
+<meta property="og:description" content="열 때마다 새로운 우리말성경 한 구절을 만나 보세요.">
+<meta property="og:url" content="https://j-s-yun.github.io/manna/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 말씀 만나">
+<meta name="twitter:description" content="열 때마다 새로운 우리말성경 한 구절을 만나 보세요.">
+<link rel="canonical" href="https://j-s-yun.github.io/manna/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Hahmlet:wght@100..900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>2027 말씀 만나</title>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   콘셉트 — 이 페이지가 될 수 있었던 세 가지
+   1) 송구영신 예배 뒤, 촛불 곁에 놓인 짙은 자줏빛 벨벳 말씀 카드 상자
+   2) 새벽 성경책 갈피에 끼워 둔 크림빛 서표
+   3) 겨울밤 창가에 드리운 네이비 하늘과 금빛 별
+
+   고른 것: "2027 송구영신 말씀 뽑기함"
+   - 바탕은 짙은 로열 퍼플 벨벳 상자 (#170D27 → #221236 → #120A1E)
+   - 그 안에서 4:5 말씀 카드 한 장을 뽑아 손에 드는 순간을 화면으로 그린다.
+   - 카드는 촘촘한 종이 결: 로열 퍼플(기본) · 새벽 크림 · 밤하늘 네이비 · 세이지 올리브
+   - 장식은 얇은 이중 헤어라인 프레임, 올리브 가지 선화, 다이아몬드 구분선뿐.
+     글자에는 테두리·광채를 넣지 않고 샴페인 골드와 라벤더 잉크로 선명하게 새긴다.
+   - 화면은 위에서 아래로: 2027 제목 → 뽑아 든 카드 → 네 가지 테마 · 복사 · PNG 저장
+     → 번호를 넣는 손잡이 → 66권 서가(최근 뽑은 말씀 / 성경 66권 전체).
+   - 본문은 두란노서원 「우리말성경」(5판) 240구절, 카드 푸터와 복사 문구에도 우리말성경을 밝힌다.
+   ───────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--page-ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  background:
+    radial-gradient(120% 75% at 50% -10%, rgba(196, 168, 240, .42), transparent 62%),
+    radial-gradient(95% 65% at 100% 100%, rgba(182, 152, 232, .34), transparent 62%),
+    linear-gradient(168deg, #F8F4FD 0%, #EFE7FA 48%, #E7DBF6 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+:root {
+  --page-ink: #341E57;
+  --page-ink-soft: #6C5296;
+  --gold: #7E58B5;
+  --gold-bright: #5B388F;
+  --lav: #9B7CCB;
+  --line: rgba(126, 88, 181, .26);
+  --panel-bg: rgba(255, 255, 255, .65);
+  --panel-line: rgba(126, 88, 181, .16);
+  --focus: #7E58B5;
+  --err: #B84A3C;
+}
+
+button { font: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 18px 18px calc(34px + env(safe-area-inset-bottom));
+}
+
+/* ── 머리글 ── */
+.masthead { text-align: center; padding: 6px 0 16px; }
+.masthead-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-weight: 400;
+}
+.masthead-title .year {
+  font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+  font-weight: 600;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: .26em;
+  padding-left: .26em;
+  color: var(--gold);
+}
+.masthead-title .t {
+  font-family: Hahmlet, "Nanum Myeongjo", Batang, serif;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.2;
+  letter-spacing: .05em;
+  color: var(--page-ink);
+}
+.masthead .sub {
+  margin: 8px 0 0;
+  font-size: 15px;
+  letter-spacing: .04em;
+  color: var(--page-ink-soft);
+}
+
+/* ── 무대 ── */
+.stage { display: flex; flex-direction: column; gap: 18px; }
+.card-col { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; }
+.control-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* ── 말씀 카드 (4:5) ── */
+.card-frame {
+  width: 100%;
+  max-width: 430px;
+  border-radius: 22px;
+  box-shadow:
+    0 36px 70px -26px rgba(0, 0, 0, .88),
+    0 0 100px -34px rgba(150, 100, 230, .5);
+}
+.card {
+  --cw: 340px;
+  --fs: .056;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink);
+  font-family: Hahmlet, "Nanum Myeongjo", Batang, serif;
+  background:
+    radial-gradient(120% 95% at 8% 6%, var(--wash-c), transparent 55%),
+    radial-gradient(85% 62% at 94% 10%, var(--wash-a), transparent 62%),
+    radial-gradient(110% 82% at 84% 102%, var(--wash-b), transparent 60%),
+    radial-gradient(90% 70% at 4% 100%, var(--wash-b), transparent 62%),
+    linear-gradient(158deg, var(--bg-a) 0%, var(--bg-b) 52%, var(--bg-c) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .07),
+    inset 0 0 90px rgba(0, 0, 0, .16);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.card-frame {
+  filter: drop-shadow(0 20px 38px rgba(102, 68, 158, .18)) drop-shadow(0 6px 14px rgba(102, 68, 158, .08));
+}
+.card[data-theme="royal"] {
+  --bg-a: #FCF9FF; --bg-b: #F2EAFC; --bg-c: #E8DCF8;
+  --wash-a: rgba(196, 166, 240, .28);
+  --wash-b: rgba(168, 132, 224, .22);
+  --wash-c: rgba(255, 255, 255, .75);
+  --ink: #2E1A4D;
+  --ink-soft: #6C5296;
+  --accent: #7450AB;
+  --frame: rgba(126, 88, 181, .42);
+  --frame2: rgba(126, 88, 181, .20);
+  --leaf: rgba(126, 88, 181, .52);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .85),
+    inset 0 0 60px rgba(154, 120, 210, .10);
+}
+.card[data-theme="cream"] {
+  --bg-a: #FBF6EA; --bg-b: #F4EBD8; --bg-c: #E9DDC3;
+  --wash-a: rgba(255, 255, 255, .82);
+  --wash-b: rgba(214, 196, 160, .34);
+  --wash-c: rgba(111, 125, 70, .09);
+  --ink: #2D2334;
+  --ink-soft: #6A5A72;
+  --accent: #5C6C3C;
+  --frame: rgba(92, 108, 60, .55);
+  --frame2: rgba(92, 108, 60, .28);
+  --leaf: rgba(92, 108, 60, .50);
+}
+.card[data-theme="navy"] {
+  --bg-a: #12213F; --bg-b: #1C3057; --bg-c: #0A1328;
+  --wash-a: rgba(122, 158, 222, .20);
+  --wash-b: rgba(10, 22, 48, .58);
+  --wash-c: rgba(212, 228, 255, .08);
+  --ink: #F0F3FA;
+  --ink-soft: #B8C7E2;
+  --accent: #D6B678;
+  --frame: rgba(214, 182, 120, .58);
+  --frame2: rgba(214, 182, 120, .27);
+  --leaf: rgba(152, 180, 228, .56);
+}
+.card[data-theme="sage"] {
+  --bg-a: #E8ECDE; --bg-b: #D7DFC8; --bg-c: #C4D0B2;
+  --wash-a: rgba(255, 255, 250, .52);
+  --wash-b: rgba(146, 164, 114, .27);
+  --wash-c: rgba(70, 86, 48, .09);
+  --ink: #25301E;
+  --ink-soft: #53614A;
+  --accent: #5B6C3C;
+  --frame: rgba(91, 108, 60, .55);
+  --frame2: rgba(91, 108, 60, .27);
+  --leaf: rgba(91, 108, 60, .48);
+}
+
+.card-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.card-art .a-f1 { stroke: var(--frame); stroke-width: 2.4; }
+.card-art .a-f2 { stroke: var(--frame2); stroke-width: 1.5; }
+.card-art .a-leaf { stroke: var(--leaf); stroke-width: 2.2; }
+.card-art .a-rib { stroke: var(--leaf); stroke-width: 1.1; opacity: .72; }
+.card-art .a-line { stroke: var(--frame); stroke-width: 1.6; }
+.card-art .a-diamond { fill: var(--accent); stroke: none; }
+.card-art .a-dot { fill: var(--accent); opacity: .7; stroke: none; }
+
+.card-no {
+  position: absolute; left: 0; right: 0;
+  top: 17.63%; transform: translateY(-50%);
+  text-align: center;
+  font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+  font-weight: 600;
+  font-size: calc(var(--cw) * .0426);
+  letter-spacing: .12em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.card-verse-wrap {
+  position: absolute;
+  left: 13.9%; right: 13.9%;
+  top: 26.1%; height: 47.8%;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+}
+.verse {
+  margin: 0;
+  font-size: calc(var(--cw) * var(--fs));
+  font-weight: 500;
+  line-height: 1.62;
+  letter-spacing: -0.005em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.card-ref {
+  position: absolute; left: 0; right: 0;
+  top: 77.93%; transform: translateY(-50%);
+  text-align: center;
+  font-family: Hahmlet, "Nanum Myeongjo", Batang, serif;
+  font-weight: 600;
+  font-size: calc(var(--cw) * .0306);
+  letter-spacing: .12em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.card-foot {
+  position: absolute; left: 0; right: 0;
+  top: 91.7%; transform: translateY(-50%);
+  text-align: center;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  font-weight: 500;
+  font-size: calc(var(--cw) * .0256);
+  letter-spacing: .17em;
+  padding-left: .17em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.card-shine {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(112deg, transparent 32%, rgba(255, 255, 255, .15) 46%, transparent 60%);
+}
+.card.is-enter { animation: cardIn .62s cubic-bezier(.2, .75, .25, 1) both; }
+.card.is-enter .card-shine { animation: shine .95s ease-out .06s both; }
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px) scale(.962); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes shine {
+  0% { opacity: 0; transform: translateX(-62%); }
+  28% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(62%); }
+}
+
+/* ── 테마 고르기 ── */
+.theme-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 2px; }
+.theme-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  min-width: 66px; min-height: 44px; padding: 4px 4px 2px;
+  background: none; border: 0; border-radius: 14px;
+  color: var(--page-ink-soft);
+  font-size: 13px; letter-spacing: -.01em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .18s ease;
+}
+.theme-dot {
+  width: 38px; height: 38px; border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 6px 14px -6px rgba(0, 0, 0, .65);
+  transition: transform .16s ease, box-shadow .18s ease;
+}
+.theme-btn[data-theme="royal"] .theme-dot { background: radial-gradient(circle at 32% 26%, #B58CF2 0%, #5A3190 40%, #2B1747 69%, #E2C085 100%); }
+.theme-btn[data-theme="cream"] .theme-dot { background: radial-gradient(circle at 32% 26%, #FFFCF4 0%, #F1E6CF 56%, #BBA37C 76%, #5C6C3C 100%); }
+.theme-btn[data-theme="navy"] .theme-dot { background: radial-gradient(circle at 32% 26%, #6E8EC8 0%, #1C3057 52%, #0B1630 78%, #D6B678 100%); }
+.theme-btn[data-theme="sage"] .theme-dot { background: radial-gradient(circle at 32% 26%, #F6F8EF 0%, #CBD6BB 56%, #8C9C70 78%, #5B6C3C 100%); }
+.theme-btn[aria-pressed="true"] { color: var(--gold-bright); }
+.theme-btn[aria-pressed="true"] .theme-dot {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 2px #170D27, 0 0 0 4px var(--gold), 0 10px 18px -8px rgba(0, 0, 0, .8);
+}
+.theme-btn:active .theme-dot { transform: scale(.93); }
+.theme-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.card-actions { display: flex; gap: 10px; width: 100%; max-width: 430px; }
+
+/* ── 버튼 ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 50px; padding: 12px 18px; border: 0; border-radius: 14px;
+  font-weight: 600; font-size: 17px; letter-spacing: .01em;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease, background .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+.btn:active { transform: scale(.97); }
+.btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.btn[disabled] { opacity: .65; }
+.btn-primary {
+  background: linear-gradient(160deg, #F0D7A6 0%, #D6AC6A 100%);
+  color: #2A1B0C;
+  font-size: 18px;
+  box-shadow: 0 14px 26px -14px rgba(226, 192, 133, .85);
+}
+.btn-ghost {
+  background: rgba(255, 255, 255, .065);
+  color: var(--page-ink);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+}
+.btn-soft {
+  background: rgba(226, 192, 133, .12);
+  color: var(--gold-bright);
+  box-shadow: inset 0 0 0 1px rgba(226, 192, 133, .32);
+  font-size: 16px;
+  flex: 1; min-width: 0;
+}
+.btn.wide { width: 100%; }
+.btn .ico { flex: none; width: 20px; height: 20px; }
+.btn.is-rolling .ico { animation: spin .55s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── 패널 ── */
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-line);
+  border-radius: 20px;
+  padding: 16px 16px 14px;
+}
+.panel-title {
+  margin: 0 0 12px;
+  font-family: Hahmlet, serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: .02em;
+  color: var(--page-ink);
+}
+.field-label { display: block; font-size: 15px; color: var(--page-ink-soft); margin-bottom: 8px; }
+.pick-row { display: flex; gap: 10px; align-items: stretch; }
+.pick-row.shake { animation: shake .32s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  55% { transform: translateX(5px); }
+  80% { transform: translateX(-3px); }
+}
+.num-input {
+  flex: 1 1 auto; min-width: 0; width: 100%; height: 54px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(226, 192, 133, .38);
+  background: rgba(10, 5, 20, .48);
+  color: var(--page-ink);
+  font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+  font-weight: 600;
+  font-size: 28px;
+  text-align: center;
+  letter-spacing: .08em;
+  -webkit-appearance: none; appearance: none;
+}
+.num-input::placeholder {
+  color: rgba(244, 237, 223, .38);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: .02em;
+}
+.num-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(226, 192, 133, .22); }
+.pick-row .btn-primary { flex: 0 0 auto; padding-left: 22px; padding-right: 22px; }
+#randomBtn { margin-top: 10px; }
+.hint { min-height: 22px; margin: 8px 2px 0; font-size: 14.5px; line-height: 1.45; color: var(--err); }
+.hint.ok { color: var(--gold); }
+.quick { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.quick-label { font-size: 13.5px; color: var(--page-ink-soft); margin-right: 0; }
+.chip {
+  min-width: 44px; min-height: 44px; padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .05);
+  color: var(--page-ink);
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: .04em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease, background .18s ease;
+}
+.chip:active { transform: scale(.94); background: rgba(226, 192, 133, .18); }
+.chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ── 목록 탭 ── */
+.explorer { min-width: 0; }
+.tabs {
+  display: flex; gap: 6px;
+  padding: 5px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid var(--panel-line);
+  margin-bottom: 12px;
+}
+.tab {
+  flex: 1 1 0; min-width: 0; min-height: 46px; padding: 8px 10px;
+  border: 0; border-radius: 12px;
+  background: transparent;
+  color: var(--page-ink-soft);
+  font-weight: 600; font-size: 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.tab[aria-selected="true"] {
+  background: rgba(226, 192, 133, .16);
+  color: var(--gold-bright);
+  box-shadow: inset 0 0 0 1px rgba(226, 192, 133, .32);
+}
+.tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tab-count {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: 14px; font-weight: 600;
+  min-width: 22px; padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  color: var(--page-ink);
+}
+.seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 10px; }
+.seg-btn {
+  min-height: 44px; padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: transparent;
+  color: var(--page-ink-soft);
+  font-size: 15px;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.seg-btn.is-on {
+  background: rgba(226, 192, 133, .16);
+  color: var(--gold-bright);
+  border-color: rgba(226, 192, 133, .45);
+}
+.seg-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.book-list { min-width: 0; }
+.book-group { margin-top: 14px; }
+.book-group:first-child { margin-top: 2px; }
+.book-group[hidden] { display: none; }
+.book-head {
+  display: flex; align-items: baseline; gap: 10px;
+  margin: 0 2px 4px;
+  font-family: Hahmlet, serif;
+  font-size: 20px; font-weight: 700; letter-spacing: .02em;
+  color: var(--gold);
+}
+.book-head .cnt {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  font-size: 13px; font-weight: 500;
+  color: var(--page-ink-soft);
+  letter-spacing: .02em;
+}
+.v-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  width: 100%; min-height: 44px;
+  padding: 11px 6px;
+  border: 0; border-bottom: 1px solid rgba(255, 255, 255, .075);
+  border-radius: 0;
+  background: transparent;
+  color: var(--page-ink);
+  text-align: left;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.v-row:active { background: rgba(226, 192, 133, .1); }
+.v-row:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.v-no {
+  flex: none; width: 38px; padding-top: 2px;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-weight: 600; font-size: 15px; letter-spacing: .04em;
+  color: rgba(226, 192, 133, .8);
+}
+.v-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.v-ref { font-size: 14.5px; font-weight: 600; color: var(--gold-bright); letter-spacing: .01em; }
+.v-text {
+  font-family: Hahmlet, "Nanum Myeongjo", Batang, serif;
+  font-size: 16px; line-height: 1.55;
+  color: var(--page-ink-soft);
+  word-break: keep-all;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.v-when { flex: none; padding-top: 2px; font-size: 12.5px; color: var(--page-ink-soft); white-space: nowrap; }
+.empty { margin: 0; padding: 28px 8px; text-align: center; color: var(--page-ink-soft); font-size: 15.5px; line-height: 1.65; }
+.empty b { color: var(--gold-bright); font-weight: 600; }
+
+.page-foot {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  letter-spacing: .04em;
+  color: rgba(205, 191, 224, .72);
+}
+
+/* ── 토스트 ── */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 14px);
+  max-width: 86vw;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(247, 240, 224, .97);
+  color: #241635;
+  font-weight: 600; font-size: 15.5px; text-align: center;
+  box-shadow: 0 16px 36px -14px rgba(0, 0, 0, .65);
+  opacity: 0; pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+  z-index: 60;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── 넓은 화면 (태블릿 가로 · PC) ── */
+@media (min-width: 960px) {
+  .app { max-width: 1140px; padding: 30px 32px calc(46px + env(safe-area-inset-bottom)); }
+  .masthead { text-align: left; padding: 2px 0 22px; }
+  .masthead-title { flex-direction: row; align-items: baseline; gap: 14px; }
+  .masthead-title .year { font-size: 32px; }
+  .masthead-title .t { font-size: 38px; }
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(340px, 470px) minmax(0, 1fr);
+    gap: 44px;
+    align-items: start;
+  }
+  .card-col { position: sticky; top: 22px; }
+  .book-list { max-height: calc(100vh - 330px); overflow-y: auto; padding-right: 6px; }
+  .book-list::-webkit-scrollbar { width: 6px; }
+  .book-list::-webkit-scrollbar-thumb { background: rgba(226, 192, 133, .25); border-radius: 3px; }
+  .page-foot { text-align: left; }
+}
+@media (max-width: 359px) {
+  .masthead-title .t { font-size: 30px; }
+  .quick-label { flex-basis: 100%; }
+}
+
+/* ── 미니멀 모드: 「2027 말씀 만나」와 말씀 카드 한 장만 표시 ── */
+.masthead .sub,
+.card-no,
+.theme-row,
+.card-actions,
+.control-col,
+.page-foot {
+  display: none !important;
+}
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding-top: max(28px, env(safe-area-inset-top));
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+.stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.card-col {
+  width: 100%;
+  max-width: 440px;
+}
+@media (min-width: 960px) {
+  .app { gap: 28px; }
+  .stage { display: flex; justify-content: center; }
+  .card-col { max-width: 460px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card.is-enter { animation-duration: .01s; }
+  .card.is-enter .card-shine { display: none; }
+  .btn.is-rolling .ico { animation: none; }
+  .pick-row.shake { animation: none; }
+  .toast { transition: none; }
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="masthead">
+    <h1 class="masthead-title"><span class="year">2027</span><span class="t">말씀 만나</span></h1>
+    <p class="sub">성경 66권 · 240구절 · 우리말성경</p>
+  </header>
+
+  <div class="stage">
+    <div class="card-col">
+      <div class="card-frame">
+        <div class="card" id="card" data-theme="royal" aria-label="말씀 카드">
+          <svg id="cardArt" class="card-art" viewBox="0 0 1080 1350" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+          <div class="card-shine" aria-hidden="true"></div>
+          <div class="card-no" id="cardNo">No. <span id="cardNoNum">078</span></div>
+          <div class="card-verse-wrap"><p class="verse" id="cardVerse"></p></div>
+          <div class="card-ref" id="cardRef"></div>
+          <div class="card-foot">우리말성경 · 2027 말씀 만나</div>
+        </div>
+      </div>
+
+      <div class="theme-row" role="group" aria-label="카드 색 테마">
+        <button class="theme-btn" type="button" data-theme="royal" aria-pressed="true"><span class="theme-dot"></span>로열 퍼플</button>
+        <button class="theme-btn" type="button" data-theme="cream" aria-pressed="false"><span class="theme-dot"></span>새벽 크림</button>
+        <button class="theme-btn" type="button" data-theme="navy" aria-pressed="false"><span class="theme-dot"></span>밤하늘 네이비</button>
+        <button class="theme-btn" type="button" data-theme="sage" aria-pressed="false"><span class="theme-dot"></span>세이지 올리브</button>
+      </div>
+
+      <div class="card-actions">
+        <button id="copyBtn" class="btn btn-soft" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.6"/><path d="M5.5 15.5V7A2.5 2.5 0 0 1 8 4.5h8.5"/></svg>
+          말씀 복사
+        </button>
+        <button id="saveBtn" class="btn btn-soft" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.2 12 15.8l4.5-4.6"/><path d="M5 19.5h14"/></svg>
+          <span id="saveLabel">PNG 저장</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="control-col">
+      <section class="panel picker" aria-labelledby="pickTitle">
+        <h2 id="pickTitle" class="panel-title">번호로 말씀 만나기</h2>
+        <label class="field-label" for="num">1에서 240 사이의 숫자</label>
+        <div class="pick-row" id="pickRow">
+          <input id="num" class="num-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" enterkeyhint="go" placeholder="예: 77" aria-describedby="numHint">
+          <button id="showBtn" class="btn btn-primary" type="button">말씀 보기</button>
+        </div>
+        <button id="randomBtn" class="btn btn-ghost wide" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.2"/><circle cx="8.6" cy="8.6" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.4" cy="8.6" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle cx="8.6" cy="15.4" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.4" cy="15.4" r="1.15" fill="currentColor" stroke="none"/></svg>
+          <span>랜덤 만나기</span>
+        </button>
+        <p id="numHint" class="hint" role="status" aria-live="polite"></p>
+        <div class="quick" role="group" aria-label="빠른 번호">
+          <span class="quick-label">빠른 번호</span>
+          <button class="chip" type="button" data-quick="1">1</button>
+          <button class="chip" type="button" data-quick="23">23</button>
+          <button class="chip" type="button" data-quick="77">77</button>
+          <button class="chip" type="button" data-quick="120">120</button>
+          <button class="chip" type="button" data-quick="240">240</button>
+        </div>
+      </section>
+
+      <section class="explorer" aria-label="말씀 둘러보기">
+        <div class="tabs" role="tablist" aria-label="목록 보기">
+          <button class="tab" id="tabRecent" role="tab" aria-selected="false" aria-controls="panelRecent" data-tab="recent" type="button">최근 받은 말씀 <span class="tab-count" id="recentCount">0</span></button>
+          <button class="tab" id="tabBooks" role="tab" aria-selected="true" aria-controls="panelBooks" data-tab="books" type="button">성경 66권 전체</button>
+        </div>
+        <div id="panelRecent" class="tab-panel" role="tabpanel" aria-labelledby="tabRecent" hidden>
+          <div id="recentList"></div>
+        </div>
+        <div id="panelBooks" class="tab-panel" role="tabpanel" aria-labelledby="tabBooks">
+          <div class="seg" role="group" aria-label="성경 구분">
+            <button class="seg-btn is-on" type="button" data-test="all" aria-pressed="true">전체 66권</button>
+            <button class="seg-btn" type="button" data-test="구약" aria-pressed="false">구약 39권</button>
+            <button class="seg-btn" type="button" data-test="신약" aria-pressed="false">신약 27권</button>
+          </div>
+          <div id="bookList" class="book-list"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="page-foot">본문 · 우리말성경(두란노서원 5판) · 성경 66권 240구절</footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<script id="verse-data" type="application/json">[{"id":1,"testament":"구약","book":"창세기","ref":"창세기 1:1","text":"하나님께서 태초에 하늘과 땅을 창조하셨습니다."},{"id":2,"testament":"구약","book":"창세기","ref":"창세기 1:27","text":"하나님께서 사람을 그분의 형상대로 창조하시니, 곧 하나님의 형상대로 사람을 창조하시되 하나님께서 그들을 남자와 여자로 창조하셨습니다."},{"id":3,"testament":"구약","book":"창세기","ref":"창세기 50:20","text":"형님들은 저를 해치려고 악을 꾀했지만 하나님은 지금 보시는 것처럼 그것을 선하게 바꾸셔서 오늘날 많은 사람들의 생명을 구하셨습니다."},{"id":4,"testament":"구약","book":"출애굽기","ref":"출애굽기 3:14","text":"하나님께서 모세에게 말씀하셨습니다. “나는 스스로 있는 자다. 너는 이스라엘 백성들에게 말하여라. ‘스스로 있는 자가 나를 너희에게 보냈다’라고 말이다.”"},{"id":5,"testament":"구약","book":"출애굽기","ref":"출애굽기 14:14","text":"여호와께서 너희를 위해 싸우실 것이니 너희는 그저 가만히 있기만 하면 된다.”"},{"id":6,"testament":"구약","book":"출애굽기","ref":"출애굽기 15:2","text":"여호와께서는 내 힘이시며 내 노래시며 내 구원이 되셨습니다. 주는 내 하나님이시니 내가 주를 찬양할 것입니다. 주는 내 아버지의 하나님이시니 내가 주를 높일 것입니다."},{"id":7,"testament":"구약","book":"레위기","ref":"레위기 19:18","text":"너는 네 형제에게 복수하거나 원한의 마음을 품지 마라. 다만 너는 네 이웃을 네 자신처럼 사랑하여라. 나는 여호와다."},{"id":8,"testament":"구약","book":"레위기","ref":"레위기 26:12","text":"내가 너희와 함께 행할 것이며 너희 하나님이 될 것이며 너희는 내 백성이 될 것이다."},{"id":9,"testament":"구약","book":"민수기","ref":"민수기 6:24-26","text":"여호와께서 너를 축복하시고 너를 지키시기를 비노라. 여호와께서 그 얼굴을 네게 비추시고 네게 은혜 베푸시기를 비노라. 여호와께서 그 얼굴을 너를 향해 드시고 네게 평강을 주시기를 비노라.’"},{"id":10,"testament":"구약","book":"민수기","ref":"민수기 23:19","text":"하나님은 사람이 아니시니 변덕스럽지 않으시고 사람의 아들이 아니시니 마음을 바꾸지 않으시니라. 그분은 말씀만 하시고 실행에 옮기지 않으시겠으며 약속만 하시고 이루지 않으시겠는가?"},{"id":11,"testament":"구약","book":"신명기","ref":"신명기 6:5","text":"너는 네 온 마음을 다하고 영혼을 다하고 힘을 다해서 네 하나님 여호와를 사랑하여라."},{"id":12,"testament":"구약","book":"신명기","ref":"신명기 31:6","text":"강하고 담대하라. 그들을 두려워하거나 무서워하지 말라. 그분께서는 너희와 함께 하실 하나님 여호와이시니 그분이 너희를 떠나지도, 버리지도 않으실 것이다.”"},{"id":13,"testament":"구약","book":"신명기","ref":"신명기 31:8","text":"여호와께서 친히 네 앞서 가시고 너희와 함께하실 것이며 너를 떠나지도, 너를 버리지도 않으실 것이다. 두려워하지 말고 낙심하지 마라.”"},{"id":14,"testament":"구약","book":"여호수아","ref":"여호수아 1:9","text":"내가 네게 명령하지 않았느냐? 강하고 담대하여라. 두려워하지 말고 낙심하지 마라. 네가 어디를 가든 여호와 네 하나님이 너와 함께할 것이다.”"},{"id":15,"testament":"구약","book":"여호수아","ref":"여호수아 24:15","text":"그러나 만약 너희 마음에 여호와를 섬기는 일이 내키지 않으면 그때는 너희 스스로 누구를 섬길 것인지, 너희 조상들이 강 건너에서 섬겼던 신들이든 지금 너희가 살고 있는 이 땅의 아모리 사람의 신들이든 오늘 선택하라. 나와 내 집은 여호와를 섬길 것이다.”"},{"id":16,"testament":"구약","book":"사사기","ref":"사사기 6:12","text":"여호와의 천사가 기드온에게 나타나 말했습니다. “그대, 용맹스러운 용사여, 여호와께서 너와 함께하신다.”"},{"id":17,"testament":"구약","book":"사사기","ref":"사사기 21:25","text":"그 당시 이스라엘에는 왕이 없어서 모두가 자기 맘대로 행동했습니다."},{"id":18,"testament":"구약","book":"룻기","ref":"룻기 1:16","text":"그러나 룻이 대답했습니다. “자꾸 저한테 어머니를 떠나거나 어머니에게서 돌아서라고 하지 마십시오. 어머니가 가시는 곳이면 저도 갈 것이고 어머니가 머무는 곳이면 저도 머물 것입니다. 어머니의 민족이 제 민족이며 어머니의 하나님이 제 하나님이십니다."},{"id":19,"testament":"구약","book":"룻기","ref":"룻기 2:12","text":"여호와께서 당신의 행실에 대해 갚아 주실 것이오. 당신이 이스라엘의 하나님 여호와의 날개 아래로 보호받으러 왔으니 그분께서 당신에게 넉넉히 갚아 주실 것이오.”"},{"id":20,"testament":"구약","book":"사무엘상","ref":"사무엘상 16:7","text":"그러나 여호와께서 사무엘에게 말씀하셨습니다. “겉모습이나 키를 보지 마라. 나는 그를 이미 버렸다. 내가 보는 것은 사람이 보는 것과 다르다. 사람은 겉모습을 보지만 여호와는 마음의 중심을 보신다.”"},{"id":21,"testament":"구약","book":"사무엘상","ref":"사무엘상 17:47","text":"또한 여호와께서는 칼이나 창으로 구원하지 않으신다는 것을 여기 모인 사람들이 다 알게 될 것이다. 전쟁은 여호와께 속한 것이니 그분이 너희 모두를 우리 손에 넘겨주실 것이다.”"},{"id":22,"testament":"구약","book":"사무엘하","ref":"사무엘하 22:2","text":"그가 이렇게 노래했습니다. “여호와는 내 바위시요 내 산성이시요 나를 건져내는 분이시며 내 힘이십니다."},{"id":23,"testament":"구약","book":"사무엘하","ref":"사무엘하 22:31","text":"하나님의 길은 완전하고 여호와의 말씀은 흠이 없으니 주께서는 자기를 신뢰하는 모든 사람들의 방패가 되십니다."},{"id":24,"testament":"구약","book":"열왕기상","ref":"열왕기상 18:21","text":"엘리야가 온 백성들 앞에 나가 말했습니다. “너희가 이 둘 사이에서 얼마나 더 머뭇거리겠느냐? 여호와가 하나님이시면 여호와를 따르라. 그러나 바알이 하나님이면 바알을 따르라.” 그러나 백성들은 한마디 대꾸도 하지 않았습니다."},{"id":25,"testament":"구약","book":"열왕기상","ref":"열왕기상 19:12","text":"지진이 물러간 뒤에는 불이 있었습니다. 그러나 여호와께서는 그 불 속에 계시지도 않았습니다. 그런데 불이 지나간 뒤에 작은 소리가 들렸습니다."},{"id":26,"testament":"구약","book":"열왕기하","ref":"열왕기하 6:16","text":"예언자가 대답했습니다. “두려워하지 마라. 우리와 함께하는 사람들이 저들과 함께하는 사람들보다 많다.”"},{"id":27,"testament":"구약","book":"열왕기하","ref":"열왕기하 6:17","text":"그리고 엘리사가 기도했습니다. “여호와여, 그의 눈을 열어 보게 하소서.” 그러자 여호와께서 그 청년의 눈을 여셨습니다. 그가 보니 불 말과 불 마차가 산에 가득했는데 그 불 말과 불 마차들이 엘리사를 둘러싸고 있는 것이었습니다."},{"id":28,"testament":"구약","book":"역대상","ref":"역대상 16:11","text":"여호와를 바라보고 그분의 힘을 바라보라. 그분의 얼굴을 항상 찾으라."},{"id":29,"testament":"구약","book":"역대상","ref":"역대상 16:34","text":"여호와께 감사를 드리라. 그분은 선하시며 그분의 사랑은 영원하다."},{"id":30,"testament":"구약","book":"역대하","ref":"역대하 7:14","text":"내 이름으로 불리는 내 백성들이 악한 길에서 돌이켜 스스로 낮아져 기도하고 내 얼굴을 구하면 내가 하늘에서 듣고 그들의 죄를 용서하며 그 땅을 고칠 것이다."},{"id":31,"testament":"구약","book":"역대하","ref":"역대하 20:15","text":"야하시엘이 말했습니다. “여호사밧 왕과 유다와 예루살렘에 사는 모든 사람들이여, 잘 들으십시오. 여호와께서 여러분에게 말씀하십니다. ‘큰 군대가 있다고 해서 두려워하거나 놀라지 말라. 이 전쟁은 너희 전쟁이 아니라 내 것이다. 하나님의 전쟁이다."},{"id":32,"testament":"구약","book":"에스라","ref":"에스라 7:10","text":"에스라는 이전부터 여호와의 율법을 연구하고 지키며 이스라엘에게 율례와 규례를 가르치겠다고 마음을 정했습니다."},{"id":33,"testament":"구약","book":"에스라","ref":"에스라 8:22","text":"우리는 이전에 왕에게 “하나님을 바라보는 모든 사람에게는 우리 하나님의 은혜로운 손길이 그 위에 있고 하나님을 버리는 모든 사람에게는 그의 능력과 진노가 그를 대적한다”라고 말한 적이 있어서 왕에게 차마 우리를 여행길에서 적으로부터 지켜 줄 보병과 마병을 요구할 수 없었습니다."},{"id":34,"testament":"구약","book":"느헤미야","ref":"느헤미야 8:10","text":"느헤미야가 그들에게 말했습니다. “가서 좋은 음식과 단 것을 마시고 아무것도 준비하지 못한 사람들에게도 나누어 주라. 이날은 우리 주의 거룩한 날이니 슬퍼하지 말라. 여호와를 기뻐하는 것이 너희 힘이다.”"},{"id":35,"testament":"구약","book":"느헤미야","ref":"느헤미야 9:6","text":"오직 주만이 여호와십니다. 주께서는 하늘과 하늘 위의 하늘과 그 위에 떠 있는 별무리와 땅과 그 안에 있는 모든 것, 바다와 그 안에 있는 모든 것을 다 짓고 생명을 주셨으니 하늘의 만물이 주를 경배합니다."},{"id":36,"testament":"구약","book":"에스더","ref":"에스더 4:14","text":"네가 만약 이번에 침묵한다면 다른 어디에서든 유다 사람들은 안녕과 구원을 얻을 것이다. 그러나 너와 네 아버지의 집안은 망할 것이다. 하지만 네가 이때를 위해 왕비의 자리에 오르게 됐는지 누가 알겠느냐?”"},{"id":37,"testament":"구약","book":"에스더","ref":"에스더 4:16","text":"“가서 수산 성안에 있는 모든 유다 사람들을 모으고 저를 위해 금식해 주십시오. 3일 동안 밤낮으로 먹지도 마시지도 마십시오. 저와 제 하녀들도 그렇게 금식할 것입니다. 그러고 나서 비록 법을 어기는 일이지만 제가 왕께 나가겠습니다. 제가 죽게 되면 죽겠습니다.”"},{"id":38,"testament":"구약","book":"욥기","ref":"욥기 1:21","text":"말했습니다. “내가 내 어머니의 모태에서 벌거벗고 나왔으니 떠날 때도 벌거벗고 갈 것입니다. 여호와께서 주신 것을 여호와께서 가져가시니 여호와의 이름이 찬양받으시기를 바랍니다.”"},{"id":39,"testament":"구약","book":"욥기","ref":"욥기 19:25","text":"내 구속자가 살아 계시고 그분이 결국에는 이 땅 위에 서실 것을 나는 알고 있다네."},{"id":40,"testament":"구약","book":"욥기","ref":"욥기 42:5","text":"내가 주에 대해 지금까지 내 귀로만 들었는데 이제 내 눈으로 주를 보게 됐습니다."},{"id":41,"testament":"구약","book":"시편","ref":"시편 16:8","text":"내가 여호와를 항상 내 앞에 모셔 둡니다. 주께서 내 오른쪽에 계시니 내가 흔들리지 않을 것입니다."},{"id":42,"testament":"구약","book":"시편","ref":"시편 23:1","text":"여호와는 내 목자시니 내게 부족한 것이 없습니다."},{"id":43,"testament":"구약","book":"시편","ref":"시편 23:6","text":"내 평생에 선하심과 한결같은 사랑이 진실로 나와 함께하실 테니 내가 여호와의 집에서 영원히 살 것입니다."},{"id":44,"testament":"구약","book":"시편","ref":"시편 27:1","text":"여호와는 내 빛이시요, 내 구원이시니 내가 무엇을 두려워하겠습니까? 여호와는 내 삶의 힘이시니 내가 누구를 무서워하겠습니까?"},{"id":45,"testament":"구약","book":"시편","ref":"시편 34:8","text":"오 성도들이여, 여호와의 선하심을 맛보고 깨달으십시오. 주를 믿는 사람은 복이 있습니다."},{"id":46,"testament":"구약","book":"시편","ref":"시편 37:4","text":"또한 여호와를 기뻐하십시오. 그러면 그분이 당신 마음의 소원을 이루어 주실 것입니다."},{"id":47,"testament":"구약","book":"시편","ref":"시편 46:1","text":"하나님은 우리 피난처시요, 힘이십니다. 고통당할 때 바로 눈앞에 있는 도움이십니다."},{"id":48,"testament":"구약","book":"시편","ref":"시편 46:10","text":"“차분히 생각해 내가 하나님임을 알라. 내가 이방 민족들 가운데서 높아질 것이고 내가 땅에서 높임을 받으리라.”"},{"id":49,"testament":"구약","book":"시편","ref":"시편 51:10","text":"오 하나님이여, 내 속에 정결한 마음을 창조하소서. 내 안에 정직한 영을 새롭게 하소서."},{"id":50,"testament":"구약","book":"시편","ref":"시편 55:22","text":"네 짐을 여호와께 맡겨라. 그러면 그분이 너를 붙드시고 결코 의인들이 흔들리게 두지 않으실 것이다."},{"id":51,"testament":"구약","book":"시편","ref":"시편 63:1","text":"오 하나님이여, 주는 내 하나님이시니 내가 주를 간절하게 찾습니다. 물이 없어 메마르고 지친 땅에서 내 영혼이 주를 목말라하며 내 육체가 주를 간절히 바랍니다."},{"id":52,"testament":"구약","book":"시편","ref":"시편 90:12","text":"그러니 우리가 인생을 바로 셀 수 있도록 가르치소서. 그래야 우리가 마음에 지혜를 담게 될 것입니다."},{"id":53,"testament":"구약","book":"시편","ref":"시편 91:1","text":"지극히 높으신 분의 비밀스러운 곳에 사는 자는 전능하신 그분의 그늘 아래 머물게 되리라."},{"id":54,"testament":"구약","book":"시편","ref":"시편 91:2","text":"내가 여호와를 “내 피난처시요 내 요새시며 내가 의지하는 하나님”이라고 말하리라."},{"id":55,"testament":"구약","book":"시편","ref":"시편 103:1","text":"오 내 영혼아, 여호와를 찬양하라. 내 속에 있는 모든 것들아, 그 거룩하신 이름을 찬양하라."},{"id":56,"testament":"구약","book":"시편","ref":"시편 118:24","text":"이날은 여호와께서 지으신 날이니 이날에 우리가 즐거워하고 기뻐하자."},{"id":57,"testament":"구약","book":"시편","ref":"시편 119:105","text":"주의 말씀은 내 발의 등불이요, 내 길의 빛입니다."},{"id":58,"testament":"구약","book":"시편","ref":"시편 121:1","text":"내가 산을 향해 눈을 든다. 내 도움이 어디서 오겠는가?"},{"id":59,"testament":"구약","book":"시편","ref":"시편 139:14","text":"내가 주를 찬양합니다. 주께서 나를 경이롭게, 멋지게 지으셨습니다. 주의 작품은 정말 놀랍습니다. 내 영혼이 너무나 잘 알고 있습니다."},{"id":60,"testament":"구약","book":"시편","ref":"시편 147:3","text":"마음이 상한 사람을 고치시고 그들의 상처를 싸매십니다."},{"id":61,"testament":"구약","book":"잠언","ref":"잠언 3:5","text":"네 마음을 다해 여호와를 믿고 네 지식을 의지하지 마라."},{"id":62,"testament":"구약","book":"잠언","ref":"잠언 3:6","text":"네가 하는 모든 일에서 그분을 인정하여라. 그러면 그분이 네 갈 길을 알려 줄 것이다."},{"id":63,"testament":"구약","book":"잠언","ref":"잠언 4:23","text":"무엇보다도 네 마음을 지켜라. 네 마음에서 생명의 샘이 흘러나오기 때문이다."},{"id":64,"testament":"구약","book":"잠언","ref":"잠언 16:3","text":"네가 하는 일을 여호와께 맡겨라. 그러면 네가 생각하는 것이 이루어질 것이다."},{"id":65,"testament":"구약","book":"잠언","ref":"잠언 18:10","text":"여호와의 이름은 견고한 망대니 의인이 거기로 달려가면 안전하다."},{"id":66,"testament":"구약","book":"전도서","ref":"전도서 3:1","text":"모든 것에는 시기가 있고 하늘 아래 모든 일에는 목적에 따라 때가 있으니"},{"id":67,"testament":"구약","book":"전도서","ref":"전도서 12:13","text":"모든 것의 결론은 이것이다. 하나님을 경외하고 그분의 계명을 지켜라. 이것이 사람의 본분이다."},{"id":68,"testament":"구약","book":"아가","ref":"아가 8:7","text":"많은 물도 그 사랑의 불을 끌 수 없으며 홍수도 그것을 덮어 끌 수 없습니다. 누군가 자기 모든 재산을 다 주고 사랑과 바꾸려 한다면 그는 웃음거리가 될 것입니다."},{"id":69,"testament":"구약","book":"이사야","ref":"이사야 6:8","text":"그리고 내 주께서 말씀하시는 음성을 들었다. 그분이 말씀하셨다. “내가 누구를 보낼까? 누가 우리를 위해 갈까?” 그래서 내가 말했습니다. “제가 여기 있습니다. 저를 보내 주십시오!”"},{"id":70,"testament":"구약","book":"이사야","ref":"이사야 9:6","text":"한 아이가 우리를 위해 태어났다. 우리가 한 아들을 얻었다. 그의 어깨에는 주권이 있고 그의 이름은 기묘자, 모사, 전능하신 하나님, 영원하신 아버지, 평화의 왕이라 불릴 것이다."},{"id":71,"testament":"구약","book":"이사야","ref":"이사야 26:3","text":"‘주를 한결같은 마음으로 의지하는 사람들에게 주께서 평화를 넘치도록 부어 주십시오. 그가 주님을 신뢰하기 때문입니다.’"},{"id":72,"testament":"구약","book":"이사야","ref":"이사야 40:31","text":"여호와를 바라는 사람들은 새로운 힘을 얻을 것이다. 독수리가 날개를 치면서 솟구치듯 올라갈 것이고 아무리 달려도 지치지 않고 아무리 걸어도 피곤하지 않을 것이다."},{"id":73,"testament":"구약","book":"이사야","ref":"이사야 41:10","text":"그러니 두려워하지 마라. 내가 너와 함께 있다. 걱정하지 마라. 나는 네 하나님이다. 내가 너를 강하게 하고 너를 도와주겠다. 내 의로운 오른손으로 너를 붙들어 주겠다."},{"id":74,"testament":"구약","book":"이사야","ref":"이사야 43:2","text":"네가 바다를 건널 때 내가 너와 함께 하겠고 네가 강을 건널 때 휩쓸려 가지 않을 것이다. 네가 불 속을 걸어갈 때 타지 않을 것이고 불꽃이 네 몸을 태우지 못할 것이다."},{"id":75,"testament":"구약","book":"이사야","ref":"이사야 53:5","text":"그러나 사실은 우리의 허물이 그를 찔렀고 우리의 악함이 그를 짓뭉갰다. 그가 책망을 받아서 우리가 평화를 누리고 그가 매를 맞아서 우리의 병이 나은 것이다."},{"id":76,"testament":"구약","book":"이사야","ref":"이사야 55:8","text":"“내 생각은 너희 생각과 다르고 내 길은 너희 길과 다르다. 여호와의 말씀이다."},{"id":77,"testament":"구약","book":"예레미야","ref":"예레미야 1:5","text":"“내가 너를 모태에서 생기게 하기 전에 너를 알았고 네가 태어나기 전에 너를 거룩하게 구별했으며 너를 여러 민족들을 위한 예언자로 정했다.”"},{"id":78,"testament":"구약","book":"예레미야","ref":"예레미야 29:11","text":"여호와의 말이다. 내가 너희를 위해 갖고 있는 계획들을 내가 알고 있으니 그것은 평안을 위한 계획이지 재앙을 위한 것이 아니며 너희에게 미래와 소망을 주기 위한 것이다."},{"id":79,"testament":"구약","book":"예레미야","ref":"예레미야 31:3","text":"여호와께서 오래전에 우리에게 나타나 말씀하셨다. “내가 영원한 사랑으로 너를 사랑했기에 내가 인애로 너를 이끌었다."},{"id":80,"testament":"구약","book":"예레미야","ref":"예레미야 33:3","text":"‘내게 부르짖어라. 그러면 내가 네게 대답하겠고 네가 알지 못하는 크고 비밀스러운 일들을 네게 알려 줄 것이다.’"},{"id":81,"testament":"구약","book":"예레미야애가","ref":"예레미야애가 3:22","text":"여호와의 인애하심이 끝이 없는 것은 그분의 긍휼하심이 끝이 없기 때문입니다."},{"id":82,"testament":"구약","book":"예레미야애가","ref":"예레미야애가 3:23","text":"그것들이 아침마다 새롭고 주의 신실하심이 큽니다."},{"id":83,"testament":"구약","book":"에스겔","ref":"에스겔 34:26","text":"내가 그들과 내 산 주변을 복되게 할 것이다. 내가 때마다 비를 내려 보낼 것이니 복된 비가 있을 것이다."},{"id":84,"testament":"구약","book":"에스겔","ref":"에스겔 36:26","text":"내가 너희에게 새로운 마음을 주고 너희 안에 새로운 영을 줄 것이다. 내가 너희 육신으로부터 돌과 같이 굳은 마음을 없애고 너희에게 살처럼 부드러운 마음을 줄 것이다."},{"id":85,"testament":"구약","book":"다니엘","ref":"다니엘 6:23","text":"왕은 매우 기뻐하며 다니엘을 사자 굴에서 건져 올리라고 명령했습니다. 다니엘을 사자 굴 속에서 꺼내 살펴보니 몸에 상처 하나 입지 않았습니다. 이것은 그가 자기 하나님을 믿었기 때문이었습니다."},{"id":86,"testament":"구약","book":"다니엘","ref":"다니엘 9:9","text":"주 우리 하나님께서는 자비와 용서를 베푸시지만 우리는 주께 반역했습니다."},{"id":87,"testament":"구약","book":"호세아","ref":"호세아 6:3","text":"그래서 우리가 여호와를 알자. 여호와를 알기 위해 전심전력하자. 그가 오시는 것은 새벽이 오는 것처럼 분명하다. 그는 마치 비처럼, 마치 땅을 적시는 봄비처럼 우리에게 오실 것이다."},{"id":88,"testament":"구약","book":"호세아","ref":"호세아 6:6","text":"내가 바라는 것은 인애이지 제사가 아니며 하나님을 아는 것이지 번제가 아니다."},{"id":89,"testament":"구약","book":"요엘","ref":"요엘 2:13","text":"너희의 옷이 아닌 너희의 마음을 찢고 너희 하나님 여호와께 돌아오라. 그분은 은혜롭고 긍휼이 많은 분이시며 화를 내는 데는 더디시고 사랑은 풍부하신 분이시며 마음을 돌이켜 재앙을 내리지 않기도 하시는 분이시다."},{"id":90,"testament":"구약","book":"요엘","ref":"요엘 2:28","text":"그러고 난 후에 내가 모든 사람 위에 내 영을 부어 주겠다. 너희 아들들과 딸들이 예언할 것이고 너희 늙은이들은 꿈을 꾸며 너희 젊은이들이 환상을 보게 될 것이다."},{"id":91,"testament":"구약","book":"아모스","ref":"아모스 5:24","text":"오직 정의를 강물처럼 흐르게 하고 의를 시냇물이 마르지 않고 흐르는 것처럼 항상 흐르게 하라."},{"id":92,"testament":"구약","book":"오바댜","ref":"오바댜 1:21","text":"에서의 산을 다스리기 위해 구원자들이 시온 산으로 올라갈 것이다. 그리고 그 나라는 여호와의 것이 될 것이다.”"},{"id":93,"testament":"구약","book":"요나","ref":"요나 2:9","text":"그러나 내가 감사의 노래로 주께 제물을 드릴 것입니다. 내가 서원한 것을 내가 잘 지킬 것입니다. 구원은 여호와께로부터 옵니다.”"},{"id":94,"testament":"구약","book":"요나","ref":"요나 4:2","text":"그는 여호와께 기도했습니다. “여호와여, 이것이 내가 고향에 있을 때 내가 말씀드린 것이 아닙니까? 이래서 내가 서둘러 다시스로 도망간 것입니다. 주께서는 은혜롭고 동정심이 많은 하나님이시고 진노하는 데 더디시고 사랑은 충만하시며 재앙을 내리는 것을 주저하신다는 것을 내가 알고 있었습니다."},{"id":95,"testament":"구약","book":"미가","ref":"미가 6:8","text":"오 사람아, 무엇이 좋은지 이미 그분께서 네게 말씀하셨다. 여호와께서 네게 원하시는 것은 공의에 맞게 행동하고 긍휼을 사랑하며 겸손히 네 하나님과 함께 행하는 것이다."},{"id":96,"testament":"구약","book":"미가","ref":"미가 7:7","text":"그러나 나는 여호와를 바라보고 내 구원이신 하나님을 기다릴 것이다. 내 하나님께서 내 말을 들어주실 것이다."},{"id":97,"testament":"구약","book":"나훔","ref":"나훔 1:7","text":"여호와께서는 선하시다. 환난 날에 피난처가 되신다. 그분은 그분께 피하는 사람들을 아신다."},{"id":98,"testament":"구약","book":"하박국","ref":"하박국 2:4","text":"보아라. 마음이 교만한 사람은 의롭지 않다. 그러나 의인은 그의 믿음으로 살 것이다."},{"id":99,"testament":"구약","book":"하박국","ref":"하박국 3:17-18","text":"무화과나무가 싹이 트지 않고 포도나무에 열매가 없다고 해도, 올리브 나무에서 수확할 것이 없고 밭은 먹을 것을 생산하지 못해도, 우리 안에 양 떼가 없고 외양간에 소가 없다 해도 내가 여호와를 기뻐할 것이고 내 구원이 되시는 하나님을 즐거워할 것입니다."},{"id":100,"testament":"구약","book":"스바냐","ref":"스바냐 3:17","text":"네 안에 계시는 네 하나님 여호와께서는 승리의 용사시다. 그분께서 너 때문에 무척이나 기뻐하실 것이다. 그분의 사랑 안에서 너를 새롭게 해 주시고 노래를 부르시며 너로 인해 기뻐하실 것이다."},{"id":101,"testament":"구약","book":"학개","ref":"학개 2:9","text":"‘훗날 이 집의 영광이 이전의 영광보다 클 것이다.’ 만군의 여호와가 말한다. ‘그리고 이곳에 내가 평안을 주겠다.’ 만군의 여호와가 하는 말이다.”"},{"id":102,"testament":"구약","book":"스가랴","ref":"스가랴 4:6","text":"그러자 그가 내게 말했다. “이것이 스룹바벨에게 하신 여호와의 말씀이다. ‘네 힘으로도 안 되고 네 능력으로도 안 되고 오직 내 영으로만 된다.’ 만군의 여호와가 말한다.”"},{"id":103,"testament":"구약","book":"스가랴","ref":"스가랴 9:9","text":"시온의 딸아, 마음껏 기뻐하여라! 예루살렘의 딸아, 소리쳐라! 보아라. 네 왕이 네게로 오신다. 그는 의로우시며 구원을 베푸시는 분이다. 그는 겸손하셔서 나귀를 타시니 어린 새끼 나귀를 타고 오신다."},{"id":104,"testament":"구약","book":"말라기","ref":"말라기 3:10","text":"창고에 십일조 전체를 가져다 놓고 내 집에 먹을 것이 있게 하라. 이 일로 나를 시험해 내가 하늘 창문을 열고 너희가 쌓을 자리가 없도록 복을 쏟아 붓지 않나 보라.” 만군의 여호와께서 말씀하셨다."},{"id":105,"testament":"구약","book":"말라기","ref":"말라기 4:2","text":"그러나 내 이름을 경외하는 너희에게는 의의 태양이 떠올라서 그 광선으로 치료할 것이다. 그리고 너희는 외양간에서 풀려난 송아지처럼 펄쩍펄쩍 뛸 것이다."},{"id":106,"testament":"신약","book":"마태복음","ref":"마태복음 4:4","text":"예수께서 대답하셨습니다. “성경에 기록됐다. ‘사람이 빵으로만 사는 것이 아니라 하나님의 입에서 나오는 모든 말씀으로 산다.’”"},{"id":107,"testament":"신약","book":"마태복음","ref":"마태복음 5:14","text":"너희는 세상의 빛이다. 산 위에 세워진 도시는 숨겨질 수 없다."},{"id":108,"testament":"신약","book":"마태복음","ref":"마태복음 6:33","text":"오직 너희는 먼저 그 나라와 그 의를 구하라. 그러면 이 모든 것도 너희에게 더해 주실 것이다."},{"id":109,"testament":"신약","book":"마태복음","ref":"마태복음 7:7","text":"구하라. 그러면 너희에게 주실 것이다. 찾으라. 그러면 너희가 찾을 것이다. 문을 두드리라. 그러면 너희에게 문이 열릴 것이다."},{"id":110,"testament":"신약","book":"마태복음","ref":"마태복음 11:28","text":"“수고하고 무거운 짐을 진 모든 사람은 다 내게로 오라. 내가 너희를 쉬게 할 것이다."},{"id":111,"testament":"신약","book":"마태복음","ref":"마태복음 18:20","text":"두세 사람이 내 이름으로 모이는 곳에는 나도 그들 가운데 있다.”"},{"id":112,"testament":"신약","book":"마태복음","ref":"마태복음 19:26","text":"예수께서 그들을 눈여겨보시고 말씀하셨습니다. “사람에게는 불가능한 일이다. 그러나 하나님께는 모든 것이 가능하다.”"},{"id":113,"testament":"신약","book":"마태복음","ref":"마태복음 22:37","text":"예수께서 대답하셨습니다. “‘네 마음을 다하고 네 생명을 다하고 네 뜻을 다해 주 네 하나님을 사랑하여라.’"},{"id":114,"testament":"신약","book":"마태복음","ref":"마태복음 24:35","text":"하늘과 땅은 없어질지라도 내가 한 말은 결코 없어지지 않을 것이다."},{"id":115,"testament":"신약","book":"마태복음","ref":"마태복음 28:20","text":"내가 너희에게 명령한 모든 것을 그들에게 가르쳐 지키게 하라. 보라. 내가 세상 끝 날까지 너희와 항상 함께 있을 것이다.”"},{"id":116,"testament":"신약","book":"마가복음","ref":"마가복음 5:36","text":"예수께서 그 말에 아랑곳하지 않으시고 회당장에게 말씀하셨습니다. “두려워하지 말고 믿기만 하여라.”"},{"id":117,"testament":"신약","book":"마가복음","ref":"마가복음 8:36","text":"사람이 온 세상을 다 얻고도 자기 생명을 잃으면 무슨 소용이 있겠느냐?"},{"id":118,"testament":"신약","book":"마가복음","ref":"마가복음 9:23","text":"예수께서 말씀하셨습니다. “‘하실 수 있다면’이 무슨 말이냐? 믿는 사람에게는 모든 일이 가능하다.”"},{"id":119,"testament":"신약","book":"마가복음","ref":"마가복음 10:27","text":"예수께서 그들을 보시고 말씀하셨습니다. “사람은 할 수 없지만 하나님께서는 하실 수 있다. 하나님께는 모든 것이 가능하다.”"},{"id":120,"testament":"신약","book":"마가복음","ref":"마가복음 11:24","text":"그러므로 내가 너희에게 말한다. 무엇이든지 너희가 기도하고 간구하는 것은 이미 받은 줄로 믿으라. 그러면 너희에게 그대로 이루어질 것이다."},{"id":121,"testament":"신약","book":"마가복음","ref":"마가복음 16:15","text":"예수께서 제자들에게 말씀하셨습니다. “너희는 온 세상에 나가서 모든 사람들에게 복음을 전파하라."},{"id":122,"testament":"신약","book":"누가복음","ref":"누가복음 1:37","text":"하나님께는 불가능한 일이 전혀 없다.”"},{"id":123,"testament":"신약","book":"누가복음","ref":"누가복음 2:11","text":"오늘 구주이신 주 그리스도가 다윗의 동네에서 태어나셨다."},{"id":124,"testament":"신약","book":"누가복음","ref":"누가복음 2:14","text":"“지극히 높은 곳에서는 하나님께 영광이요 땅에서는 하나님의 은총을 입는 사람들에게 평화로다.”"},{"id":125,"testament":"신약","book":"누가복음","ref":"누가복음 6:31","text":"너희가 남에게 대접을 받고자 하는 대로 남을 대접하라."},{"id":126,"testament":"신약","book":"누가복음","ref":"누가복음 9:23","text":"그러고는 그들 모두에게 말씀하셨습니다. “누구든지 나를 따르려면 자기를 부인하고 날마다 자기 십자가를 지고 따라야 한다."},{"id":127,"testament":"신약","book":"누가복음","ref":"누가복음 15:20","text":"그러고서 아들은 일어나 아버지에게로 갔다. 아들이 아직 멀리 있는데 그 아버지는 아들을 보고 불쌍히 여겨 아들에게 달려가 그의 목을 껴안고 입을 맞췄다."},{"id":128,"testament":"신약","book":"누가복음","ref":"누가복음 19:10","text":"인자는 잃어버린 사람을 찾아 구원하러 왔다.”"},{"id":129,"testament":"신약","book":"누가복음","ref":"누가복음 23:43","text":"예수께서 그에게 대답하셨습니다. “내가 진실로 네게 말한다. 오늘 네가 나와 함께 낙원에 있을 것이다.”"},{"id":130,"testament":"신약","book":"요한복음","ref":"요한복음 1:1","text":"태초에 말씀이 계셨습니다. 그 말씀은 하나님과 함께 계셨고 그 말씀은 하나님이셨습니다."},{"id":131,"testament":"신약","book":"요한복음","ref":"요한복음 1:14","text":"그 말씀이 육신이 돼 우리 가운데 계셨기에 우리는 그분의 영광을 보았습니다. 그것은 은혜와 진리가 충만한 아버지의 독생자의 영광이었습니다."},{"id":132,"testament":"신약","book":"요한복음","ref":"요한복음 3:16","text":"하나님께서 세상을 이처럼 사랑하셔서 외아들을 주셨으니 이는 그를 믿는 사람마다 멸망하지 않고 영생을 얻게 하려는 것이다."},{"id":133,"testament":"신약","book":"요한복음","ref":"요한복음 5:24","text":"내가 진실로 진실로 너희에게 말한다. 누구든지 내 말을 듣고 나를 보내신 분을 믿는 사람은 영생이 있고 심판을 받지 않는다. 그는 죽음에서 생명으로 옮겨졌다."},{"id":134,"testament":"신약","book":"요한복음","ref":"요한복음 6:35","text":"그러자 예수께서 그들에게 말씀하셨습니다. “내가 바로 생명의 빵이다. 내게 오는 사람은 결코 배고프지 않고 나를 믿는 사람은 결코 목마르지 않을 것이다."},{"id":135,"testament":"신약","book":"요한복음","ref":"요한복음 8:12","text":"예수께서 사람들에게 다시 말씀하셨습니다. “나는 세상의 빛이다. 누구든지 나를 따르는 사람은 어둠 속에 다니지 않고 생명의 빛을 얻을 것이다.”"},{"id":136,"testament":"신약","book":"요한복음","ref":"요한복음 10:10","text":"도둑은 훔치고 죽이고 멸망시키려고 온다. 그러나 내가 온 것은 양들이 생명을 얻게 하되 더욱 풍성하게 얻게 하려는 것이다."},{"id":137,"testament":"신약","book":"요한복음","ref":"요한복음 11:25","text":"예수께서 마르다에게 말씀하셨습니다. “나는 부활이요, 생명이니 나를 믿는 사람은 죽어도 살겠고"},{"id":138,"testament":"신약","book":"요한복음","ref":"요한복음 13:34","text":"내가 너희에게 새 계명을 준다. 서로 사랑하라. 내가 너희를 사랑한 것같이 너희도 서로 사랑하라."},{"id":139,"testament":"신약","book":"요한복음","ref":"요한복음 14:6","text":"예수께서 도마에게 말씀하셨습니다. “나는 길이요, 진리요, 생명이니 나를 통하지 않고서는 아버지께로 올 사람이 없다."},{"id":140,"testament":"신약","book":"요한복음","ref":"요한복음 14:27","text":"내가 너희에게 평안을 주고 간다. 곧 내 평안을 너희에게 준다. 내가 주는 평안은 세상이 주는 것과 같지 않다. 너희는 마음에 근심하지 말고 두려워하지 말라."},{"id":141,"testament":"신약","book":"요한복음","ref":"요한복음 15:5","text":"나는 포도나무요 너희는 가지다. 그가 내 안에 있고 내가 그 안에 있으면 그 사람은 많은 열매를 맺는다. 나를 떠나서는 너희가 아무것도 할 수 없다."},{"id":142,"testament":"신약","book":"요한복음","ref":"요한복음 16:33","text":"내가 너희에게 이런 것들을 말하는 것은 너희가 내 안에서 평안을 누리게 하려는 것이다. 너희가 이 세상에서는 고난을 당할 것이다. 그러나 담대하라. 내가 세상을 이미 이겼다.”"},{"id":143,"testament":"신약","book":"사도행전","ref":"사도행전 1:8","text":"그러나 성령께서 너희에게 오시면 너희가 권능을 받고 예루살렘과 온 유대와 사마리아와 땅 끝까지 이르러 내 증인이 될 것이다.”"},{"id":144,"testament":"신약","book":"사도행전","ref":"사도행전 2:38","text":"이때 베드로가 대답했습니다. “회개하십시오. 그리고 여러분의 죄를 용서받기 위해 예수 그리스도의 이름으로 여러분이 각각 세례를 받으십시오. 그러면 여러분이 성령의 선물을 받게 될 것입니다."},{"id":145,"testament":"신약","book":"사도행전","ref":"사도행전 4:12","text":"예수 외에 다른 어느 누구에게서도 구원을 받을 수 없습니다. 하나님께서는 하늘 아래 우리가 구원받을 만한 다른 이름을 우리에게 주신 일이 없기 때문입니다.”"},{"id":146,"testament":"신약","book":"사도행전","ref":"사도행전 16:31","text":"그들이 대답했습니다. “주 예수를 믿으시오. 그러면 당신과 당신의 집안이 구원을 받을 것입니다.”"},{"id":147,"testament":"신약","book":"사도행전","ref":"사도행전 20:35","text":"이처럼 내가 모든 일에 모범을 보였으니 여러분도 약한 사람들을 도우며 ‘주는 것이 받는 것보다 복이 있다’라고 하신 주 예수의 말씀을 기억해야 합니다.”"},{"id":148,"testament":"신약","book":"로마서","ref":"로마서 1:16","text":"나는 복음을 부끄러워하지 않습니다. 이 복음은 모든 믿는 사람들에게 구원을 주시는 하나님의 능력이기 때문입니다. 먼저는 유대 사람에게요, 다음으로는 그리스 사람에게입니다."},{"id":149,"testament":"신약","book":"로마서","ref":"로마서 3:23","text":"모든 사람이 죄를 지었으므로 하나님의 영광에 이르지 못합니다."},{"id":150,"testament":"신약","book":"로마서","ref":"로마서 5:8","text":"그러나 우리가 아직 죄인이었을 때 그리스도께서 우리를 위해 죽으심으로 하나님께서는 우리에 대한 그분의 사랑을 나타내셨습니다."},{"id":151,"testament":"신약","book":"로마서","ref":"로마서 6:23","text":"죄의 대가는 죽음이요, 하나님의 은사는 그리스도 예수 우리 주 안에 있는 영생입니다."},{"id":152,"testament":"신약","book":"로마서","ref":"로마서 8:1","text":"그러나 이제 그리스도 예수 안에 있는 사람들은 정죄를 받지 않습니다."},{"id":153,"testament":"신약","book":"로마서","ref":"로마서 8:28","text":"우리는 하나님을 사랑하는 사람들, 곧 그분의 뜻을 따라 부르심을 받은 사람들에게는 모든 것이 합력해 선을 이루는 줄을 압니다."},{"id":154,"testament":"신약","book":"로마서","ref":"로마서 8:31","text":"그러면 이 일에 대해 우리가 무슨 말을 하겠습니까? 하나님께서 우리를 위하시면 누가 우리를 대적하겠습니까?"},{"id":155,"testament":"신약","book":"로마서","ref":"로마서 8:37","text":"그러나 이 모든 일에 우리를 사랑하시는 분으로 인해 우리가 넉넉히 이깁니다."},{"id":156,"testament":"신약","book":"로마서","ref":"로마서 8:38-39","text":"나는 확신합니다. 죽음이나 생명도, 천사들이나 악마들도, 현재 일이나 장래 일이나 어떤 능력도, 높음이나 깊음이나 다른 어떤 피조물도 그리스도 예수 우리 주 안에 있는 하나님의 사랑에서 우리를 끊을 수 없습니다."},{"id":157,"testament":"신약","book":"로마서","ref":"로마서 10:9","text":"만일 당신의 입으로 예수를 주라고 고백하고 또 하나님께서 그분을 죽은 사람 가운데서 살리신 것을 마음에 믿으면 구원을 받을 것입니다."},{"id":158,"testament":"신약","book":"로마서","ref":"로마서 10:13","text":"“주의 이름을 부르는 사람은 누구든지 구원을 받을 것이다.”"},{"id":159,"testament":"신약","book":"로마서","ref":"로마서 12:2","text":"여러분은 이 세대를 본받지 말고 오직 마음을 새롭게 함으로 변화를 받아 하나님의 선하시고 기뻐하시고 온전하신 뜻이 무엇인지 분별하도록 하십시오."},{"id":160,"testament":"신약","book":"고린도전서","ref":"고린도전서 2:9","text":"기록되기를 “눈으로 보지 못하고 귀로 듣지 못하고 사람의 마음에 떠오르지 않은 것들을 하나님께서는 자기를 사랑하는 사람들을 위해 예비해 주셨다”라고 한 것과 같습니다."},{"id":161,"testament":"신약","book":"고린도전서","ref":"고린도전서 10:13","text":"여러분은 사람이 감당할 수 없는 시험을 당한 적이 없습니다. 하나님은 신실하셔서 여러분이 감당치 못할 시험은 허락하지 않으시며 시험을 당할 때도 피할 길을 마련해 주셔서 여러분이 능히 감당할 수 있게 하십니다."},{"id":162,"testament":"신약","book":"고린도전서","ref":"고린도전서 13:4","text":"사랑은 오래 참고 친절하며 사랑은 시기하지 않으며 자랑하지 않으며 교만하지 않으며"},{"id":163,"testament":"신약","book":"고린도전서","ref":"고린도전서 13:13","text":"그러므로 믿음 소망 사랑, 이 세 가지는 언제까지나 남아 있을 것인데 이 가운데 가장 위대한 것은 사랑입니다."},{"id":164,"testament":"신약","book":"고린도전서","ref":"고린도전서 15:10","text":"그러나 오늘날 내가 나 된 것은 하나님의 은혜로 된 것입니다. 내게 주신 그분의 은혜가 헛되지 않아 내가 어느 사도보다 더 많이 수고했습니다. 그러나 이것은 내가 한 것이 아니요, 오직 나와 함께하신 하나님의 은혜로 한 것입니다."},{"id":165,"testament":"신약","book":"고린도전서","ref":"고린도전서 15:57","text":"그러나 우리 주 예수 그리스도를 통해 우리에게 승리를 주시는 하나님께 감사를 드립니다."},{"id":166,"testament":"신약","book":"고린도전서","ref":"고린도전서 15:58","text":"그러므로 내 사랑하는 형제들이여, 굳게 서서 흔들리지 마십시오. 여러분의 수고가 주 안에서 헛되지 않음을 알고 항상 주의 일에 더욱 힘쓰는 사람들이 되십시오."},{"id":167,"testament":"신약","book":"고린도전서","ref":"고린도전서 16:13","text":"깨어 있으십시오. 믿음에 굳게 서십시오. 남자답게 용감하고 강건하십시오."},{"id":168,"testament":"신약","book":"고린도후서","ref":"고린도후서 4:7","text":"우리는 이 보배를 질그릇에 가지고 있는데 이는 능력의 지극히 큰 것이 하나님께 있고 우리에게서 난 것이 아니라는 것을 보여 주려는 것입니다."},{"id":169,"testament":"신약","book":"고린도후서","ref":"고린도후서 4:16","text":"그러므로 우리는 낙심하지 않습니다. 우리의 겉사람은 쇠할지라도 우리의 속사람은 날마다 새로워지고 있습니다."},{"id":170,"testament":"신약","book":"고린도후서","ref":"고린도후서 4:18","text":"우리가 주목하는 것은 보이는 것들이 아니라 보이지 않는 것들입니다. 보이는 것들은 잠깐이나 보이지 않는 것들은 영원하기 때문입니다."},{"id":171,"testament":"신약","book":"고린도후서","ref":"고린도후서 5:17","text":"그러므로 누구든지 그리스도 안에 있으면 새로운 피조물입니다. 옛것은 지나갔으니 보십시오. 새것이 됐습니다."},{"id":172,"testament":"신약","book":"고린도후서","ref":"고린도후서 12:9","text":"그러나 그분은 내게 말씀하셨습니다. “내 은혜가 네게 족하다. 왜냐하면 능력이 약한 데서 온전해지기 때문이다.” 그러므로 나는 내 약한 것들에 대해 크게 기뻐하며 자랑할 것입니다. 이는 그리스도의 능력이 내게 머물게 하기 위함입니다."},{"id":173,"testament":"신약","book":"고린도후서","ref":"고린도후서 13:13","text":"주 예수 그리스도의 은혜와 하나님의 사랑과 성령의 교통하심이 여러분 모두와 함께하시기를 빕니다."},{"id":174,"testament":"신약","book":"갈라디아서","ref":"갈라디아서 2:20","text":"나는 그리스도와 함께 십자가에 못 박혔습니다. 그러므로 이제 더 이상 내가 사는 것이 아니라 내 안에 그리스도께서 사시는 것입니다. 지금 내가 육체 안에 사는 것은 나를 사랑하셔서 나를 위해 자신의 몸을 내 주신 하나님의 아들을 믿는 믿음으로 사는 것입니다."},{"id":175,"testament":"신약","book":"갈라디아서","ref":"갈라디아서 5:1","text":"그리스도께서 우리를 해방시켜 주신 것은 자유를 누리게 하기 위함입니다. 그러므로 굳건히 서서 다시는 종의 멍에를 메지 마십시오."},{"id":176,"testament":"신약","book":"갈라디아서","ref":"갈라디아서 5:22-23","text":"그러나 성령의 열매는 사랑과 기쁨과 화평과 오래 참음과 친절과 선함과 신실함과 온유와 절제입니다. 이런 것들을 금지할 율법은 없습니다."},{"id":177,"testament":"신약","book":"갈라디아서","ref":"갈라디아서 6:9","text":"선한 일을 하다가 낙심하지 맙시다. 포기하지 않으면 때가 이르면 거두게 될 것입니다."},{"id":178,"testament":"신약","book":"에베소서","ref":"에베소서 2:8-9","text":"여러분은 믿음으로 인해 은혜로 구원받았습니다. 이것은 여러분에게서 나온 것이 아니요, 하나님의 선물입니다. 행위에서 난 것이 아니니 아무도 자랑하지 못하게 하려는 것입니다."},{"id":179,"testament":"신약","book":"에베소서","ref":"에베소서 3:20","text":"우리 안에서 역사하시는 능력을 따라 우리가 구하고 생각하는 모든 것보다 훨씬 더 넘치도록 하실 수 있는 분에게"},{"id":180,"testament":"신약","book":"에베소서","ref":"에베소서 4:32","text":"서로 친절하고 인자하며 하나님이 그리스도 안에서 여러분을 용서하신 것처럼 서로 용서하십시오."},{"id":181,"testament":"신약","book":"에베소서","ref":"에베소서 5:16","text":"세월을 아끼십시오. 때가 악합니다."},{"id":182,"testament":"신약","book":"에베소서","ref":"에베소서 6:10-11","text":"마지막으로 여러분은 주 안에서 그리고 주의 힘의 능력으로 강건해지십시오. 마귀의 계략에 대적해 설 수 있도록 하나님의 전신갑주를 입으십시오."},{"id":183,"testament":"신약","book":"빌립보서","ref":"빌립보서 1:6","text":"여러분 안에서 선한 일을 시작하신 분이 그리스도 예수의 날까지 그 일을 성취하실 것을 나는 확신합니다."},{"id":184,"testament":"신약","book":"빌립보서","ref":"빌립보서 2:13","text":"여러분 안에서 하나님의 기쁘신 뜻에 따라 결단하게 하시고 행동하게 하시는 분은 하나님이시기 때문입니다."},{"id":185,"testament":"신약","book":"빌립보서","ref":"빌립보서 3:13-14","text":"형제들이여, 나는 그것을 붙잡았다고 생각하지 않습니다. 그러나 이 한 가지만은 말할 수 있는데, 곧 뒤에 있는 것은 잊어버리고 앞에 있는 것을 붙잡으려고 그리스도 예수 안에서 하나님께서 위에서 부르신 그 부르심의 상을 위해 푯대를 향해서 좇아갑니다."},{"id":186,"testament":"신약","book":"빌립보서","ref":"빌립보서 4:4","text":"주 안에서 항상 기뻐하십시오. 내가 다시 말합니다. 기뻐하십시오."},{"id":187,"testament":"신약","book":"빌립보서","ref":"빌립보서 4:6","text":"아무것도 염려하지 말고 오직 모든 일에 기도와 간구로 여러분이 구할 것을 하나님께 감사함으로 아뢰십시오."},{"id":188,"testament":"신약","book":"빌립보서","ref":"빌립보서 4:7","text":"그리하면 모든 생각을 뛰어넘는 하나님의 평강이 그리스도 예수 안에서 여러분의 마음과 생각을 지켜 주실 것입니다."},{"id":189,"testament":"신약","book":"빌립보서","ref":"빌립보서 4:13","text":"내게 능력 주시는 분 안에서 내가 모든 일을 감당할 수 있습니다."},{"id":190,"testament":"신약","book":"빌립보서","ref":"빌립보서 4:19","text":"내 하나님께서 그리스도 예수 안에서 영광 가운데 그분의 풍성하심을 따라 여러분의 모든 필요를 채워 주실 것입니다."},{"id":191,"testament":"신약","book":"골로새서","ref":"골로새서 1:27","text":"하나님께서는 이 비밀의 영광이 얼마나 풍성한지 성도들에게 알리고자 하셨습니다. 이 비밀은 여러분 안에 계시는 그리스도, 곧 영광의 소망이십니다."},{"id":192,"testament":"신약","book":"골로새서","ref":"골로새서 3:2","text":"위에 있는 것들을 생각하고 땅에 있는 것들을 생각하지 마십시오."},{"id":193,"testament":"신약","book":"골로새서","ref":"골로새서 3:17","text":"그리고 말이든 일이든 무엇을 하든지 그 모든 것을 주 예수의 이름으로 하고 그분을 통해 하나님 아버지께 감사하십시오."},{"id":194,"testament":"신약","book":"골로새서","ref":"골로새서 3:23","text":"무슨 일을 하든지 사람에게 하듯 하지 말고 주께 하듯 마음을 다해 하십시오."},{"id":195,"testament":"신약","book":"데살로니가전서","ref":"데살로니가전서 5:16-18","text":"항상 기뻐하십시오. 쉬지 말고 기도하십시오. 모든 일에 감사하십시오. 이는 그리스도 예수 안에서 여러분을 향하신 하나님의 뜻입니다."},{"id":196,"testament":"신약","book":"데살로니가전서","ref":"데살로니가전서 5:24","text":"여러분을 부르시는 분은 신실하시니 그분이 또한 이루실 것입니다."},{"id":197,"testament":"신약","book":"데살로니가후서","ref":"데살로니가후서 3:3","text":"주께서는 신실하시니 여러분을 강하게 하시고 악한 자로부터 보호해 주실 것입니다."},{"id":198,"testament":"신약","book":"데살로니가후서","ref":"데살로니가후서 3:16","text":"평강의 주께서 친히 여러분에게 온갖 방식으로 항상 평강 주시기를 빕니다. 주께서 여러분 모두와 함께하시기를 원합니다."},{"id":199,"testament":"신약","book":"디모데전서","ref":"디모데전서 4:12","text":"그대가 젊다고 해서 누구라도 그대를 업신여기지 못하게 하고 오직 말과 행실과 사랑과 믿음과 순결에 대해 믿는 사람들의 본이 되어라."},{"id":200,"testament":"신약","book":"디모데전서","ref":"디모데전서 6:6","text":"그러나 스스로 만족하는 마음이 있으면 경건은 큰 유익이 된다."},{"id":201,"testament":"신약","book":"디모데후서","ref":"디모데후서 1:7","text":"하나님께서 우리에게 주신 것은 두려움의 영이 아니라 능력과 사랑과 절제의 영이다."},{"id":202,"testament":"신약","book":"디모데후서","ref":"디모데후서 3:16","text":"모든 성경은 하나님의 감동으로 된 것으로 교훈과 책망과 바르게 함과 의로 교육하기에 유익하니"},{"id":203,"testament":"신약","book":"디모데후서","ref":"디모데후서 4:7","text":"나는 선한 싸움을 싸우고 경주를 마치고 믿음을 지켰다."},{"id":204,"testament":"신약","book":"디도서","ref":"디도서 2:11","text":"모든 사람에게 구원을 주시는 하나님의 은혜가 나타나"},{"id":205,"testament":"신약","book":"디도서","ref":"디도서 3:5","text":"그분이 우리를 구원하셨다. 이는 우리의 의로운 행위 때문이 아니라 오직 그분의 자비 때문이다. 그분은 거듭나게 씻어 주시고 성령의 새롭게 하심으로 인해 구원하셨다."},{"id":206,"testament":"신약","book":"빌레몬서","ref":"빌레몬서 1:6","text":"그대가 믿음 안에서 교제하므로 우리 가운데 있는 모든 선한 것을 깨달아 그리스도께 이르게 되기를 바랍니다."},{"id":207,"testament":"신약","book":"히브리서","ref":"히브리서 4:12","text":"하나님의 말씀은 살아 있고 힘이 있으며 양날 선 어떤 칼보다도 더 예리해 혼과 영과 관절과 골수까지 찔러 쪼개기까지 하며 마음의 생각과 의도를 분별해 냅니다."},{"id":208,"testament":"신약","book":"히브리서","ref":"히브리서 4:16","text":"그러므로 자비하심을 얻고 필요할 때 도우시는 은혜를 얻기 위해 은혜의 보좌 앞으로 담대히 나아갑시다."},{"id":209,"testament":"신약","book":"히브리서","ref":"히브리서 6:19","text":"우리가 가진 이 소망은 안전하고 확실한 영혼의 닻과 같아서 휘장 안으로 들어가게 합니다."},{"id":210,"testament":"신약","book":"히브리서","ref":"히브리서 10:23","text":"우리가 고백하는 소망의 믿음을 단단히 붙잡읍시다. 이는 약속하신 분이 신실하시기 때문입니다."},{"id":211,"testament":"신약","book":"히브리서","ref":"히브리서 11:1","text":"믿음은 바라는 것들의 실체며 보지 못하는 것들의 증거입니다."},{"id":212,"testament":"신약","book":"히브리서","ref":"히브리서 11:6","text":"믿음이 없이는 하나님을 기쁘게 할 수 없습니다. 그러므로 하나님께 나아가는 사람은 하나님이 계신 것과 하나님은 그분을 간절히 찾는 사람들에게 상 주시는 분임을 믿어야 합니다."},{"id":213,"testament":"신약","book":"히브리서","ref":"히브리서 12:1-2","text":"이와 같이 우리를 둘러싼 구름같이 많은 증인들이 있으니 모든 짐과 얽매이기 쉬운 죄를 벗어 버리고 인내로써 우리 앞에 놓인 경주를 합시다. 믿음의 창시자요 완성자신 예수를 바라봅시다. 그는 자기 앞에 놓여 있는 기쁨을 위해 부끄러움을 개의치 않으시고 십자가를 참으셨습니다. 그래서 그는 하나님의 보좌 오른편에 앉게 되셨습니다."},{"id":214,"testament":"신약","book":"히브리서","ref":"히브리서 13:8","text":"예수 그리스도께서는 어제나 오늘이나 영원토록 한결같으신 분입니다."},{"id":215,"testament":"신약","book":"야고보서","ref":"야고보서 1:5","text":"여러분 가운데 누구든지 지혜가 부족하면 모든 사람에게 후히 주시고 꾸짖지 않으시는 하나님께 구하십시오. 그러면 주실 것입니다."},{"id":216,"testament":"신약","book":"야고보서","ref":"야고보서 1:12","text":"시험을 견디는 사람은 복이 있습니다. 이는 그가 인정을 받은 후에 하나님을 사랑하는 사람들에게 약속된 생명의 면류관을 받을 것이기 때문입니다."},{"id":217,"testament":"신약","book":"야고보서","ref":"야고보서 1:22","text":"여러분은 말씀을 실천하는 사람이 되고 듣기만 해 자신을 속이는 사람이 되지 마십시오."},{"id":218,"testament":"신약","book":"야고보서","ref":"야고보서 4:8","text":"하나님을 가까이하십시오. 그러면 하나님께서 여러분에게 가까이 오실 것입니다. 죄인들이여, 손을 깨끗이 하십시오. 두 마음을 품은 사람들이여, 마음을 정결하게 하십시오."},{"id":219,"testament":"신약","book":"야고보서","ref":"야고보서 5:16","text":"그러므로 서로 죄를 고백하고 병 낫기를 위해 서로 기도하십시오. 의인의 기도는 역사하는 힘이 큽니다."},{"id":220,"testament":"신약","book":"베드로전서","ref":"베드로전서 1:3","text":"우리 주 예수 그리스도의 아버지 하나님을 찬양합니다. 하나님께서는 그분의 풍성하신 긍휼을 따라 우리를 거듭나게 하시고 예수 그리스도를 죽은 사람들로부터 살리시어 산 소망을 얻게 하심으로"},{"id":221,"testament":"신약","book":"베드로전서","ref":"베드로전서 2:9","text":"그러나 여러분은 택하신 족속이요, 왕 같은 제사장들이요, 거룩한 나라요, 그분의 소유된 백성이니 이는 여러분을 어둠에서 불러내어 그분의 놀라운 빛으로 들어가게 하신 분의 덕을 선포하게 하시기 위한 것입니다."},{"id":222,"testament":"신약","book":"베드로전서","ref":"베드로전서 4:8","text":"무엇보다도 서로 깊이 사랑하십시오. 사랑은 허다한 죄를 덮습니다."},{"id":223,"testament":"신약","book":"베드로전서","ref":"베드로전서 5:7","text":"여러분의 모든 근심을 주께 맡기십시오. 주께서 여러분을 돌보십니다."},{"id":224,"testament":"신약","book":"베드로후서","ref":"베드로후서 3:9","text":"약속하신 주께서는 어떤 사람들이 더디다고 생각하는 것처럼 더딘 분이 아닙니다. 오히려 여러분을 위해 아무도 멸망하지 않고 모두 회개에 이르기를 바라십니다."},{"id":225,"testament":"신약","book":"베드로후서","ref":"베드로후서 3:18","text":"도리어 우리 주시며 구주신 예수 그리스도의 은혜와 그를 아는 지식 안에서 성장해 가십시오. 영광이 이제와 영원토록 그분께 있기를 빕니다. (아멘)."},{"id":226,"testament":"신약","book":"요한일서","ref":"요한일서 1:9","text":"만일 우리가 우리의 죄를 자백하면 하나님은 신실하고 의로우신 분이시므로 우리 죄를 용서하시고 모든 불의에서 우리를 깨끗하게 해 주실 것입니다."},{"id":227,"testament":"신약","book":"요한일서","ref":"요한일서 4:8","text":"사랑하지 않는 사람은 하나님을 알지 못합니다. 하나님은 사랑이시기 때문입니다."},{"id":228,"testament":"신약","book":"요한일서","ref":"요한일서 4:16","text":"우리는 우리를 위한 하나님의 사랑을 알고 또한 믿었습니다. 하나님은 사랑이십니다. 누구든지 그 사랑 안에 거하는 사람은 하나님 안에 있고 하나님도 그 사람 안에 계십니다."},{"id":229,"testament":"신약","book":"요한일서","ref":"요한일서 4:18","text":"사랑에는 두려움이 없습니다. 온전한 사랑은 두려움을 내쫓습니다. 두려움은 징벌과 관련이 있기 때문입니다. 두려워하는 사람은 아직 사랑 안에서 온전케 되지 못한 사람입니다."},{"id":230,"testament":"신약","book":"요한이서","ref":"요한이서 1:6","text":"사랑은 바로 이것인데, 곧 우리가 하나님의 계명을 따라 사는 것입니다. 계명은 이것이니 여러분이 처음부터 들은 대로 그 가운데서 행하는 것입니다."},{"id":231,"testament":"신약","book":"요한삼서","ref":"요한삼서 1:2","text":"사랑하는 가이오, 나는 그대의 영혼이 잘됨같이 그대의 모든 일이 잘되고 강건하기를 빕니다."},{"id":232,"testament":"신약","book":"유다서","ref":"유다서 1:24-25","text":"여러분을 지켜 넘어지지 않게 하시고 기쁨 가운데 그분의 영광 앞에 흠 없이 서게 하실 수 있는 유일하신 우리 구주 하나님께 우리 주 예수 그리스도로 말미암아 영광과 위엄과 능력과 권세가 만세 전부터 그리고 지금과 영원무궁토록 있기를 빕니다. 아멘."},{"id":233,"testament":"신약","book":"요한계시록","ref":"요한계시록 1:8","text":"주 하나님 지금도 계시고 전에도 계셨고 앞으로 오실 분이신 전능자께서 말씀하십니다. “나는 알파요, 오메가다.”"},{"id":234,"testament":"신약","book":"요한계시록","ref":"요한계시록 3:20","text":"보라. 내가 문 앞에 서서 두드리니 누구든지 내 음성을 듣고 문을 열면 내가 들어가서 그와 함께 먹고 그는 나와 함께 먹을 것이다."},{"id":235,"testament":"신약","book":"요한계시록","ref":"요한계시록 4:11","text":"“주 우리 하나님이시여, 영광과 존귀와 능력을 받으시기에 합당하십니다. 주께서 만물을 창조하셨고 주의 기쁘신 뜻을 인해 만물이 존재했고 또 창조됐습니다.”"},{"id":236,"testament":"신약","book":"요한계시록","ref":"요한계시록 21:4","text":"그들의 눈에서 모든 눈물을 닦아 주실 것이며 더 이상 죽음이 없고 다시는 슬픔이나 우는 것이나 아픈 것이 없을 것이다. 이는 처음 것들이 지나갔기 때문이다.”"},{"id":237,"testament":"신약","book":"요한계시록","ref":"요한계시록 21:5","text":"그때 보좌에 앉으신 분이 말씀하셨습니다. “보아라. 내가 만물을 새롭게 한다.” 그는 또 말씀하셨습니다. “이 말들은 신실하고 참되니 너는 기록하여라.”"},{"id":238,"testament":"신약","book":"요한계시록","ref":"요한계시록 22:13","text":"나는 알파와 오메가요, 처음과 마지막이요, 시작과 끝이다."},{"id":239,"testament":"신약","book":"요한계시록","ref":"요한계시록 22:17","text":"성령과 신부가 “오라”고 말씀하십니다. 이 말을 듣는 사람도 “오라”고 외치십시오. 목마른 사람은 오십시오. 원하는 사람은 생명수를 값없이 받으십시오."},{"id":240,"testament":"신약","book":"요한계시록","ref":"요한계시록 22:20","text":"이 모든 것을 증거하신 이가 말씀하십니다. “참으로 내가 속히 갈 것이다.” 아멘. 주 예수여, 오시옵소서."}]</script>
+<script>
+(function () {
+  'use strict';
+
+  /* ───────────────────────── 데이터 ───────────────────────── */
+  var VERSES = JSON.parse(document.getElementById('verse-data').textContent);
+  var byId = {};
+  VERSES.forEach(function (v) { byId[v.id] = v; });
+  var TOTAL = VERSES.length;          // 240
+  var INITIAL_ID = 78;                // 예레미야 29:11 — 2027 새해 축복 말씀
+
+  /* ───────────────────────── 저장 키 ───────────────────────── */
+  var THEME_KEY = 'card_theme';
+  var ORDER_KEY = 'picked_order';
+  var PICK_PREFIX = 'picked_';        // 구절마다 하나씩: picked_<id> = 뽑은 시각(ISO)
+  var THEME_KEYS = ['royal', 'cream', 'navy', 'sage'];
+  var THEME_NAMES = { royal: '로열 퍼플', cream: '새벽 크림', navy: '밤하늘 네이비', sage: '세이지 올리브' };
+
+  /* ───────────────────── 카드 그림 기하 (1080×1350) ───────────────────── */
+  var ART = (function () {
+    var P0 = { x: 368, y: 170 }, P1 = { x: 448, y: 118 }, P2 = { x: 634, y: 112 }, P3 = { x: 712, y: 152 };
+    function cubicAt(t) {
+      var u = 1 - t;
+      var x = u * u * u * P0.x + 3 * u * u * t * P1.x + 3 * u * t * t * P2.x + t * t * t * P3.x;
+      var y = u * u * u * P0.y + 3 * u * u * t * P1.y + 3 * u * t * t * P2.y + t * t * t * P3.y;
+      var dx = 3 * u * u * (P1.x - P0.x) + 6 * u * t * (P2.x - P1.x) + 3 * t * t * (P3.x - P2.x);
+      var dy = 3 * u * u * (P1.y - P0.y) + 6 * u * t * (P2.y - P1.y) + 3 * t * t * (P3.y - P2.y);
+      return { x: x, y: y, dx: dx, dy: dy };
+    }
+    var leaves = [];
+    var ts = [0.10, 0.24, 0.38, 0.52, 0.66, 0.80];
+    var lens = [54, 51, 47, 42, 37, 32];
+    for (var i = 0; i < ts.length; i++) {
+      var p = cubicAt(ts[i]);
+      var base = Math.atan2(p.dy, p.dx);
+      var side = (i % 2 === 0) ? -1 : 1;
+      leaves.push({ bx: p.x, by: p.y, ang: base + side * 0.72, len: lens[i], w: lens[i] * 0.32 });
+    }
+    var e = cubicAt(0.985);
+    leaves.push({ bx: e.x, by: e.y, ang: Math.atan2(e.dy, e.dx) - 0.08, len: 40, w: 12.4 });
+    return { P0: P0, P1: P1, P2: P2, P3: P3, leaves: leaves };
+  })();
+
+  function leafPoints(l) {
+    var dx = Math.cos(l.ang), dy = Math.sin(l.ang);
+    var px = -dy, py = dx;
+    var mx = l.bx + dx * l.len * 0.52, my = l.by + dy * l.len * 0.52;
+    return {
+      tip: { x: l.bx + dx * l.len, y: l.by + dy * l.len },
+      c1: { x: mx + px * l.w, y: my + py * l.w },
+      c2: { x: mx - px * l.w, y: my - py * l.w },
+      ribA: { x: l.bx + dx * l.len * 0.10, y: l.by + dy * l.len * 0.10 },
+      ribB: { x: l.bx + dx * l.len * 0.82, y: l.by + dy * l.len * 0.82 }
+    };
+  }
+  function r1(n) { return Math.round(n * 10) / 10; }
+
+  /* ───────────────────── 캔버스용 테마 색 ───────────────────── */
+  var THEMES = {
+    royal: {
+      base: '#231338', g1: '#2B1747', g2: '#41236C', g3: '#1E1034',
+      washA: [166, 122, 228, 0.30], washB: [72, 32, 122, 0.55], washC: [240, 222, 255, 0.10],
+      vignette: 'rgba(8, 2, 20, .42)',
+      grain: '255, 240, 220', grainAlpha: 0.05,
+      ink: '#F8F1E0', inkSoft: '#DCCDEC', accent: '#E2C085',
+      frame: 'rgba(226, 192, 133, .60)', frame2: 'rgba(226, 192, 133, .30)', leaf: 'rgba(214, 196, 242, .62)'
+    },
+    cream: {
+      base: '#F4EBD8', g1: '#FBF6EA', g2: '#F4EBD8', g3: '#E9DDC3',
+      washA: [255, 255, 255, 0.8], washB: [214, 196, 160, 0.34], washC: [111, 125, 70, 0.09],
+      vignette: 'rgba(120, 100, 66, .16)',
+      grain: '90, 70, 40', grainAlpha: 0.045,
+      ink: '#2D2334', inkSoft: '#6A5A72', accent: '#5C6C3C',
+      frame: 'rgba(92, 108, 60, .55)', frame2: 'rgba(92, 108, 60, .28)', leaf: 'rgba(92, 108, 60, .50)'
+    },
+    navy: {
+      base: '#101E3A', g1: '#12213F', g2: '#1C3057', g3: '#0A1328',
+      washA: [122, 158, 222, 0.20], washB: [10, 22, 48, 0.58], washC: [212, 228, 255, 0.08],
+      vignette: 'rgba(2, 6, 16, .46)',
+      grain: '220, 232, 255', grainAlpha: 0.05,
+      ink: '#F0F3FA', inkSoft: '#B8C7E2', accent: '#D6B678',
+      frame: 'rgba(214, 182, 120, .58)', frame2: 'rgba(214, 182, 120, .27)', leaf: 'rgba(152, 180, 228, .56)'
+    },
+    sage: {
+      base: '#D7DFC8', g1: '#E8ECDE', g2: '#D7DFC8', g3: '#C4D0B2',
+      washA: [255, 255, 250, 0.5], washB: [146, 164, 114, 0.27], washC: [70, 86, 48, 0.09],
+      vignette: 'rgba(46, 60, 28, .16)',
+      grain: '50, 64, 30', grainAlpha: 0.045,
+      ink: '#25301E', inkSoft: '#53614A', accent: '#5B6C3C',
+      frame: 'rgba(91, 108, 60, .55)', frame2: 'rgba(91, 108, 60, .27)', leaf: 'rgba(91, 108, 60, .48)'
+    }
+  };
+
+  /* ───────────────────────── DOM ───────────────────────── */
+  function $(id) { return document.getElementById(id); }
+  var card = $('card'), cardArt = $('cardArt'), cardNoNum = $('cardNoNum');
+  var cardVerse = $('cardVerse'), cardRef = $('cardRef');
+  var numInput = $('num'), pickRow = $('pickRow'), numHint = $('numHint');
+  var showBtn = $('showBtn'), randomBtn = $('randomBtn');
+  var copyBtn = $('copyBtn'), saveBtn = $('saveBtn'), saveLabel = $('saveLabel');
+  var bookList = $('bookList'), recentList = $('recentList'), recentCount = $('recentCount');
+  var panelRecent = $('panelRecent'), panelBooks = $('panelBooks');
+  var tabRecent = $('tabRecent'), tabBooks = $('tabBooks');
+  var toastEl = $('toast'), liveEl = $('live');
+
+  var current = null;
+  var currentTheme = 'royal';
+  var toastTimer = null;
+
+  /* ───────────────────────── 작은 도구 ───────────────────────── */
+  function pad3(n) { return ('000' + n).slice(-3); }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* 저장할 수 없어도 화면은 그대로 */ } }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) { window.clearTimeout(toastTimer); }
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+  function announce(msg) { liveEl.textContent = msg; }
+
+  /* 말씀 줄바꿈과 글자 크기(1080 기준 px) — 화면 카드와 PNG가 같은 계산을 쓴다 */
+  var measureCanvas = null;
+  function measureCtx() {
+    if (!measureCanvas) { measureCanvas = document.createElement('canvas'); }
+    return measureCanvas.getContext('2d');
+  }
+  function wrapLines(ctx, text, maxW) {
+    var words = text.split(' ');
+    var lines = [], line = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width <= maxW) { line = test; continue; }
+      if (line) { lines.push(line); line = ''; }
+      if (ctx.measureText(w).width <= maxW) { line = w; continue; }
+      var chars = Array.prototype.slice.call(w), piece = '';
+      for (var j = 0; j < chars.length; j++) {
+        if (ctx.measureText(piece + chars[j]).width <= maxW) { piece += chars[j]; }
+        else { if (piece) { lines.push(piece); } piece = chars[j]; }
+      }
+      line = piece;
+    }
+    if (line) { lines.push(line); }
+    return lines;
+  }
+  function layoutVerse(ctx, text) {
+    var maxW = 780, maxH = 600;
+    var fs = text.length <= 30 ? 92 : 84;
+    var lines, lh;
+    for (;;) {
+      ctx.font = '500 ' + fs + 'px Hahmlet, "Nanum Myeongjo", Batang, serif';
+      lines = wrapLines(ctx, text, maxW);
+      lh = Math.round(fs * 1.62);
+      if (lines.length * lh <= maxH || fs <= 28) { break; }
+      fs -= 2;
+    }
+    return { fs: fs, lines: lines, lh: lh };
+  }
+
+  /* ───────────────────────── 카드 그리기(SVG) ───────────────────────── */
+  function buildArtSvg() {
+    var P0 = ART.P0, P1 = ART.P1, P2 = ART.P2, P3 = ART.P3;
+    var s = '';
+    s += '<rect class="a-f1" x="53" y="53" width="974" height="1244" rx="26" fill="none" stroke-linecap="round"/>';
+    s += '<rect class="a-f2" x="75" y="75" width="930" height="1200" rx="18" fill="none"/>';
+    s += '<path class="a-leaf" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M' + P0.x + ' ' + P0.y + ' C' + P1.x + ' ' + P1.y + ' ' + P2.x + ' ' + P2.y + ' ' + P3.x + ' ' + P3.y + '"/>';
+    for (var i = 0; i < ART.leaves.length; i++) {
+      var l = ART.leaves[i], q = leafPoints(l);
+      s += '<path class="a-leaf" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M' + r1(l.bx) + ' ' + r1(l.by) +
+           ' Q' + r1(q.c1.x) + ' ' + r1(q.c1.y) + ' ' + r1(q.tip.x) + ' ' + r1(q.tip.y) +
+           ' Q' + r1(q.c2.x) + ' ' + r1(q.c2.y) + ' ' + r1(l.bx) + ' ' + r1(l.by) + ' Z"/>';
+      s += '<path class="a-rib" fill="none" stroke-linecap="round" d="M' + r1(q.ribA.x) + ' ' + r1(q.ribA.y) + ' L' + r1(q.ribB.x) + ' ' + r1(q.ribB.y) + '"/>';
+    }
+    s += '<path class="a-line" fill="none" stroke-linecap="round" d="M318 312 H498 M582 312 H762"/>';
+    s += '<path class="a-diamond" d="M540 302 L550 312 L540 322 L530 312 Z"/>';
+    s += '<circle class="a-dot" cx="504" cy="312" r="2.6"/><circle class="a-dot" cx="576" cy="312" r="2.6"/>';
+    s += '<path class="a-line" fill="none" stroke-linecap="round" d="M452 1188 H518 M562 1188 H628"/>';
+    s += '<path class="a-diamond" d="M540 1180 L548 1188 L540 1196 L532 1188 Z"/>';
+    cardArt.innerHTML = s;
+  }
+
+  function updateCw() {
+    var w = card.getBoundingClientRect().width;
+    if (w > 0) { card.style.setProperty('--cw', w + 'px'); }
+  }
+
+  function setCard(v, animate) {
+    current = v;
+    cardNoNum.textContent = pad3(v.id);
+    cardVerse.textContent = v.text;
+    cardRef.textContent = v.ref;
+    var L = layoutVerse(measureCtx(), v.text);
+    card.style.setProperty('--fs', (L.fs / 1080).toFixed(4));
+    if (animate) {
+      card.classList.remove('is-enter');
+      void card.offsetWidth;
+      card.classList.add('is-enter');
+    }
+    announce('No. ' + pad3(v.id) + ', ' + v.ref + ', ' + v.text);
+  }
+
+  function applyTheme(key, persist) {
+    if (THEME_KEYS.indexOf(key) < 0) { key = 'royal'; }
+    currentTheme = key;
+    card.setAttribute('data-theme', key);
+    var btns = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-theme') === key ? 'true' : 'false');
+    }
+    if (persist) { lsSet(THEME_KEY, key); }
+  }
+
+  /* ───────────────────────── 뽑은 기록 ───────────────────────── */
+  function readOrder() {
+    var raw = lsGet(ORDER_KEY), arr = [];
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (Object.prototype.toString.call(parsed) === '[object Array]') {
+          arr = parsed.filter(function (x) { return byId[x] ? true : false; });
+        }
+      } catch (e) { arr = []; }
+    }
+    return arr;
+  }
+  function recordPick(id) {
+    lsSet(PICK_PREFIX + id, new Date().toISOString());
+    var arr = readOrder().filter(function (x) { return x !== id; });
+    arr.unshift(id);
+    lsSet(ORDER_KEY, JSON.stringify(arr.slice(0, 40)));
+  }
+  function readHistory() {
+    var arr = readOrder(), seen = {}, out = [];
+    arr.forEach(function (id) { if (!seen[id]) { seen[id] = true; out.push(id); } });
+    try {
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var k = window.localStorage.key(i);
+        if (k && k.indexOf(PICK_PREFIX) === 0) {
+          var id2 = parseInt(k.slice(PICK_PREFIX.length), 10);
+          if (byId[id2] && !seen[id2]) { seen[id2] = true; out.push(id2); }
+        }
+      }
+    } catch (e) { /* 저장소를 훑을 수 없으면 순서 목록만 쓴다 */ }
+    return out.map(function (id) {
+      return { id: id, when: lsGet(PICK_PREFIX + id) };
+    });
+  }
+  function formatWhen(iso) {
+    if (!iso) { return ''; }
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) { return ''; }
+    var now = new Date();
+    var same = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    if (same) {
+      var h = d.getHours(), m = d.getMinutes();
+      var ampm = h < 12 ? '오전' : '오후';
+      var hh = h % 12; if (hh === 0) { hh = 12; }
+      return ampm + ' ' + hh + ':' + (m < 10 ? '0' + m : m);
+    }
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+
+  function makeRow(v, when) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'v-row';
+    btn.setAttribute('data-id', String(v.id));
+    var no = document.createElement('span');
+    no.className = 'v-no'; no.textContent = pad3(v.id);
+    var main = document.createElement('span');
+    main.className = 'v-main';
+    var ref = document.createElement('span');
+    ref.className = 'v-ref'; ref.textContent = v.ref;
+    var txt = document.createElement('span');
+    txt.className = 'v-text'; txt.textContent = v.text;
+    main.appendChild(ref); main.appendChild(txt);
+    btn.appendChild(no); btn.appendChild(main);
+    if (when) {
+      var w = document.createElement('span');
+      w.className = 'v-when'; w.textContent = formatWhen(when);
+      btn.appendChild(w);
+    }
+    return btn;
+  }
+
+  function renderRecent() {
+    var hist = readHistory();
+    recentCount.textContent = String(hist.length);
+    while (recentList.firstChild) { recentList.removeChild(recentList.firstChild); }
+    if (!hist.length) {
+      var p = document.createElement('p');
+      p.className = 'empty';
+      p.innerHTML = '아직 받은 말씀이 없어요.<br>위에서 번호를 넣거나 <b>랜덤 만나기</b>를 눌러 첫 말씀을 만나 보세요.';
+      recentList.appendChild(p);
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    hist.forEach(function (h) { frag.appendChild(makeRow(byId[h.id], h.when)); });
+    recentList.appendChild(frag);
+  }
+
+  /* ───────────────────────── 66권 목록 ───────────────────────── */
+  function buildBooks() {
+    var groups = [], map = {};
+    VERSES.forEach(function (v) {
+      var g = map[v.book];
+      if (!g) {
+        g = { book: v.book, testament: v.testament, items: [] };
+        map[v.book] = g; groups.push(g);
+      }
+      g.items.push(v);
+    });
+    var frag = document.createDocumentFragment();
+    groups.forEach(function (g) {
+      var sec = document.createElement('section');
+      sec.className = 'book-group';
+      sec.setAttribute('data-test', g.testament);
+      var h = document.createElement('h3');
+      h.className = 'book-head';
+      var name = document.createElement('span');
+      name.textContent = g.book;
+      var cnt = document.createElement('span');
+      cnt.className = 'cnt';
+      cnt.textContent = g.testament + ' · ' + g.items.length + '구절';
+      h.appendChild(name); h.appendChild(cnt);
+      sec.appendChild(h);
+      g.items.forEach(function (v) { sec.appendChild(makeRow(v, null)); });
+      frag.appendChild(sec);
+    });
+    while (bookList.firstChild) { bookList.removeChild(bookList.firstChild); }
+    bookList.appendChild(frag);
+  }
+
+  var currentFilter = 'all';
+  function applyFilter(test) {
+    if (test !== 'all' && test !== '구약' && test !== '신약') { test = 'all'; }
+    currentFilter = test;
+    var groups = bookList.querySelectorAll('.book-group');
+    for (var i = 0; i < groups.length; i++) {
+      groups[i].hidden = (test !== 'all' && groups[i].getAttribute('data-test') !== test);
+    }
+    var btns = document.querySelectorAll('.seg-btn');
+    for (var j = 0; j < btns.length; j++) {
+      var on = btns[j].getAttribute('data-test') === test;
+      btns[j].classList.toggle('is-on', on);
+      btns[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  /* ───────────────────────── 탭 ───────────────────────── */
+  function showTab(name) {
+    var recentOn = (name === 'recent');
+    tabRecent.setAttribute('aria-selected', recentOn ? 'true' : 'false');
+    tabBooks.setAttribute('aria-selected', recentOn ? 'false' : 'true');
+    panelRecent.hidden = !recentOn;
+    panelBooks.hidden = recentOn;
+    if (recentOn) { renderRecent(); }
+  }
+
+  /* ───────────────────────── 뽑기 ───────────────────────── */
+  function showHint(msg, ok) {
+    numHint.textContent = msg || '';
+    numHint.classList.toggle('ok', !!ok);
+  }
+  function shakeRow() {
+    pickRow.classList.remove('shake');
+    void pickRow.offsetWidth;
+    pickRow.classList.add('shake');
+  }
+  function reveal(id, opts) {
+    var v = byId[id];
+    if (!v) { return; }
+    opts = opts || {};
+    setCard(v, opts.animate !== false);
+    if (opts.save) {
+      recordPick(id);
+      renderRecent();
+    }
+  }
+  function submitNumber() {
+    var raw = numInput.value.replace(/\s+/g, '');
+    if (raw === '') {
+      showHint('번호를 넣어 주세요. 1에서 240 사이의 숫자예요.');
+      shakeRow();
+      return;
+    }
+    var n = parseInt(raw, 10);
+    if (!/^[0-9]+$/.test(raw) || n < 1 || n > 240) {
+      showHint('1에서 240 사이의 숫자를 넣어 주세요.');
+      shakeRow();
+      return;
+    }
+    showHint('');
+    reveal(n, { save: true, animate: true });
+  }
+
+  var rolling = false;
+  function drawRandom() {
+    if (rolling) { return; }
+    rolling = true;
+    var cur = current ? current.id : 0;
+    var target;
+    do { target = 1 + Math.floor(Math.random() * TOTAL); } while (TOTAL > 1 && target === cur);
+    randomBtn.classList.add('is-rolling');
+    randomBtn.disabled = true;
+    var step = 0, steps = 8;
+    var timer = window.setInterval(function () {
+      step++;
+      cardNoNum.textContent = pad3(1 + Math.floor(Math.random() * TOTAL));
+      if (step >= steps) {
+        window.clearInterval(timer);
+        randomBtn.classList.remove('is-rolling');
+        randomBtn.disabled = false;
+        rolling = false;
+        numInput.value = String(target);
+        showHint('');
+        reveal(target, { save: true, animate: true });
+      }
+    }, 50);
+  }
+
+  function scrollToCard() {
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  /* ───────────────────────── 복사 ───────────────────────── */
+  function copyVerse() {
+    if (!current) { return; }
+    var s = current.text + '\n' + current.ref + ' · 우리말성경';
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = s;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      var ok = false;
+      try {
+        ta.select();
+        ta.setSelectionRange(0, s.length);
+        ok = document.execCommand('copy');
+      } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? '말씀을 복사했어요' : '복사가 어려워요. 말씀을 길게 눌러 복사해 주세요.');
+    }
+    fallback();
+  }
+
+  /* ───────────────────────── PNG 저장 (1080×1350) ───────────────────────── */
+  function fontsReady() {
+    if (!document.fonts || !document.fonts.load) { return Promise.resolve(); }
+    var loads = [];
+    try {
+      loads.push(document.fonts.load('500 60px Hahmlet', '가나다'));
+      loads.push(document.fonts.load('600 33px Hahmlet', '가나다'));
+      loads.push(document.fonts.load('600 46px "Bodoni Moda"', 'No. 0123456789'));
+      loads.push(document.fonts.load('500 23px "Pretendard Variable", Pretendard', '가나다 2027'));
+    } catch (e) { /* 글꼴을 미리 불러오지 못해도 그리기는 계속 */ }
+    return Promise.all(loads).then(function () {
+      return document.fonts.ready;
+    }).then(function () { return null; }, function () { return null; });
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function blob(ctx, x, y, r, c) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + c[3] + ')');
+    g.addColorStop(1, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 1080, 1350);
+  }
+  function drawGrain(ctx, rgb, alpha) {
+    var seed = 20270101;
+    function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    ctx.save();
+    for (var i = 0; i < 1400; i++) {
+      var x = rnd() * 1080, y = rnd() * 1350, r = 0.5 + rnd() * 1.15;
+      var a = alpha * (0.35 + rnd() * 0.65);
+      ctx.fillStyle = 'rgba(' + rgb + ',' + a.toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  function drawBackground(ctx, T) {
+    ctx.fillStyle = T.base;
+    ctx.fillRect(0, 0, 1080, 1350);
+    var lg = ctx.createLinearGradient(0, 0, 1080, 1350);
+    lg.addColorStop(0, T.g1);
+    lg.addColorStop(0.52, T.g2);
+    lg.addColorStop(1, T.g3);
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, 1080, 1350);
+    blob(ctx, 86, 80, 600, T.washC);
+    blob(ctx, 994, 135, 455, T.washA);
+    blob(ctx, 886, 1350, 630, T.washB);
+    blob(ctx, 54, 1282, 455, T.washB);
+    var rg = ctx.createRadialGradient(540, 675, 280, 540, 675, 870);
+    rg.addColorStop(0, 'rgba(0,0,0,0)');
+    rg.addColorStop(1, T.vignette);
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, 1080, 1350);
+    drawGrain(ctx, T.grain, T.grainAlpha);
+  }
+  function diamond(ctx, cx, cy, r) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r);
+    ctx.lineTo(cx + r, cy);
+    ctx.lineTo(cx, cy + r);
+    ctx.lineTo(cx - r, cy);
+    ctx.closePath();
+  }
+  function drawArtCanvas(ctx, T) {
+    var P0 = ART.P0, P1 = ART.P1, P2 = ART.P2, P3 = ART.P3;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = T.frame; ctx.lineWidth = 2.4; roundRectPath(ctx, 53, 53, 974, 1244, 26); ctx.stroke();
+    ctx.strokeStyle = T.frame2; ctx.lineWidth = 1.5; roundRectPath(ctx, 75, 75, 930, 1200, 18); ctx.stroke();
+    ctx.strokeStyle = T.leaf; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(P0.x, P0.y);
+    ctx.bezierCurveTo(P1.x, P1.y, P2.x, P2.y, P3.x, P3.y);
+    ctx.stroke();
+    for (var i = 0; i < ART.leaves.length; i++) {
+      var l = ART.leaves[i], q = leafPoints(l);
+      ctx.beginPath();
+      ctx.moveTo(l.bx, l.by);
+      ctx.quadraticCurveTo(q.c1.x, q.c1.y, q.tip.x, q.tip.y);
+      ctx.quadraticCurveTo(q.c2.x, q.c2.y, l.bx, l.by);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.save();
+      ctx.globalAlpha = 0.72;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(q.ribA.x, q.ribA.y);
+      ctx.lineTo(q.ribB.x, q.ribB.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.strokeStyle = T.frame; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(318, 312); ctx.lineTo(498, 312);
+    ctx.moveTo(582, 312); ctx.lineTo(762, 312);
+    ctx.stroke();
+    ctx.fillStyle = T.accent;
+    diamond(ctx, 540, 312, 10); ctx.fill();
+    ctx.save();
+    ctx.globalAlpha = 0.7;
+    ctx.beginPath(); ctx.arc(504, 312, 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(576, 312, 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = T.frame;
+    ctx.beginPath();
+    ctx.moveTo(452, 1188); ctx.lineTo(518, 1188);
+    ctx.moveTo(562, 1188); ctx.lineTo(628, 1188);
+    ctx.stroke();
+    diamond(ctx, 540, 1188, 8); ctx.fill();
+    ctx.restore();
+  }
+  function drawSpaced(ctx, text, cx, y, spacing) {
+    var chars = Array.prototype.slice.call(text);
+    var widths = [], total = 0, i;
+    for (i = 0; i < chars.length; i++) { widths[i] = ctx.measureText(chars[i]).width; total += widths[i]; }
+    total += spacing * (chars.length - 1);
+    var x = cx - total / 2;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    for (i = 0; i < chars.length; i++) {
+      ctx.fillText(chars[i], x, y);
+      x += widths[i] + spacing;
+    }
+    ctx.textAlign = 'center';
+  }
+  function renderCardCanvas(v, themeKey) {
+    var T = THEMES[themeKey] || THEMES.royal;
+    var c = document.createElement('canvas');
+    c.width = 1080; c.height = 1350;
+    var ctx = c.getContext('2d');
+    drawBackground(ctx, T);
+    drawArtCanvas(ctx, T);
+    ctx.fillStyle = T.accent;
+    ctx.font = '600 46px "Bodoni Moda", Georgia, serif';
+    drawSpaced(ctx, 'No. ' + pad3(v.id), 540, 238, 5);
+    var L = layoutVerse(ctx, v.text);
+    ctx.fillStyle = T.ink;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    var blockH = L.lines.length * L.lh;
+    var startY = 675 - blockH / 2 + L.lh / 2;
+    for (var i = 0; i < L.lines.length; i++) {
+      ctx.fillText(L.lines[i], 540, startY + i * L.lh);
+    }
+    ctx.fillStyle = T.accent;
+    ctx.font = '600 33px Hahmlet, "Nanum Myeongjo", Batang, serif';
+    drawSpaced(ctx, v.ref, 540, 1052, 3.4);
+    ctx.fillStyle = T.inkSoft;
+    ctx.font = '500 27px "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif';
+    drawSpaced(ctx, '우리말성경 · 2027 말씀 만나', 540, 1238, 4.6);
+    return c;
+  }
+  function fileName(v) {
+    var m = v.ref.match(/^(\S+)\s+(\d+):(.+)$/);
+    var spec = m ? (m[2] + '_' + m[3]) : String(v.id);
+    return '말씀카드_' + pad3(v.id) + '_' + v.book + '_' + spec + '.png';
+  }
+  function triggerDownload(url, name, revoke) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    if (revoke) {
+      window.setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* 이미 해제됨 */ } }, 30000);
+    }
+  }
+  function setSaving(on) {
+    if (on) {
+      saveBtn.disabled = true;
+      saveLabel.textContent = '만드는 중…';
+    } else {
+      saveBtn.disabled = false;
+      saveLabel.textContent = 'PNG 저장';
+    }
+  }
+  function exportPng() {
+    if (!current || saveBtn.disabled) { return; }
+    setSaving(true);
+    fontsReady().then(function () {
+      var c = renderCardCanvas(current, currentTheme);
+      var name = fileName(current);
+      return new Promise(function (resolve, reject) {
+        if (c.toBlob) {
+          c.toBlob(function (blob) {
+            if (blob) {
+              triggerDownload(URL.createObjectURL(blob), name, true);
+              resolve();
+            } else {
+              reject(new Error('empty blob'));
+            }
+          }, 'image/png');
+        } else {
+          reject(new Error('toBlob unavailable'));
+        }
+      }).catch(function () {
+        triggerDownload(c.toDataURL('image/png'), name, false);
+      });
+    }).then(function () {
+      toast('말씀 카드 PNG를 준비했어요');
+    }, function () {
+      toast('이미지를 만들지 못했어요. 다시 눌러 주세요.');
+    }).then(function () {
+      setSaving(false);
+    });
+  }
+
+  /* ───────────────────────── 이벤트 ───────────────────────── */
+  function onRowClick(e) {
+    var el = e.target;
+    while (el && el !== document && !(el.classList && el.classList.contains('v-row'))) { el = el.parentNode; }
+    if (!el || el === document || !el.classList) { return; }
+    var id = parseInt(el.getAttribute('data-id'), 10);
+    if (!byId[id]) { return; }
+    numInput.value = String(id);
+    showHint('');
+    reveal(id, { save: true, animate: true });
+    scrollToCard();
+  }
+
+  function bind() {
+    showBtn.addEventListener('click', submitNumber);
+    numInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.keyCode === 13) {
+        e.preventDefault();
+        submitNumber();
+        try { numInput.blur(); } catch (err) { /* 무시 */ }
+      }
+    });
+    numInput.addEventListener('input', function () {
+      var cleaned = numInput.value.replace(/[^0-9]/g, '').slice(0, 3);
+      if (cleaned !== numInput.value) { numInput.value = cleaned; }
+      if (numHint.textContent) { showHint(''); }
+    });
+    randomBtn.addEventListener('click', drawRandom);
+    copyBtn.addEventListener('click', copyVerse);
+    saveBtn.addEventListener('click', exportPng);
+
+    var quickBtns = document.querySelectorAll('[data-quick]');
+    for (var i = 0; i < quickBtns.length; i++) {
+      quickBtns[i].addEventListener('click', function () {
+        var n = parseInt(this.getAttribute('data-quick'), 10);
+        numInput.value = String(n);
+        showHint('');
+        reveal(n, { save: true, animate: true });
+      });
+    }
+    var themeBtns = document.querySelectorAll('.theme-btn');
+    for (var j = 0; j < themeBtns.length; j++) {
+      themeBtns[j].addEventListener('click', function () {
+        applyTheme(this.getAttribute('data-theme'), true);
+      });
+    }
+    tabRecent.addEventListener('click', function () { showTab('recent'); });
+    tabBooks.addEventListener('click', function () { showTab('books'); });
+
+    var segBtns = document.querySelectorAll('.seg-btn');
+    for (var k = 0; k < segBtns.length; k++) {
+      segBtns[k].addEventListener('click', function () {
+        applyFilter(this.getAttribute('data-test'));
+      });
+    }
+    bookList.addEventListener('click', onRowClick);
+    recentList.addEventListener('click', onRowClick);
+  }
+
+  /* ───────────────────────── 시작 ───────────────────────── */
+  function init() {
+    buildArtSvg();
+    updateCw();
+    if (window.ResizeObserver) {
+      try { new ResizeObserver(updateCw).observe(card); } catch (e) { window.addEventListener('resize', updateCw); }
+    } else {
+      window.addEventListener('resize', updateCw);
+    }
+    var lastId = parseInt(lsGet('last_shown_id'), 10);
+    var pool = [];
+    for (var ri = 1; ri <= TOTAL; ri++) {
+      if (ri !== lastId) { pool.push(ri); }
+    }
+    var nextId = pool[Math.floor(Math.random() * pool.length)] || 1;
+    lsSet('last_shown_id', String(nextId));
+    applyTheme('royal', false);
+    setCard(byId[nextId] || VERSES[0], true);
+    buildBooks();
+    applyFilter('all');
+    renderRecent();
+    showTab('books');
+    bind();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
