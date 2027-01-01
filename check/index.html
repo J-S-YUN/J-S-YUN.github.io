@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>2027 출석 체크</title>
+  <meta name="description" content="매일 한 번 탭으로 365일 출석을 기록하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="2027 출석 체크" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="2027 출석 체크" />
+  <meta property="og:description" content="매일 한 번 탭으로 365일 출석을 기록하세요." />
+  <meta property="og:url" content="https://j-s-yun.github.io/check/" />
+  <meta property="og:image" content="https://j-s-yun.github.io/check/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027 출석 체크" />
+  <meta name="twitter:description" content="매일 한 번 탭으로 365일 출석을 기록하세요." />
+  <meta name="twitter:image" content="https://j-s-yun.github.io/check/og.png" />
+  <meta name="theme-color" content="#F6F5F0" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --surface-soft: #EFECE5;
+      --ink: #121016;
+      --muted: #6C6876;
+      --line: rgba(18, 16, 22, 0.08);
+      --accent: #5B37E8;
+      --accent-soft: #EDE8FD;
+      --accent-dark: #4526C9;
+      --ok: #157F53;
+      --radius: 22px;
+      --shadow: 0 8px 28px rgba(18, 16, 22, 0.05);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { background: var(--bg); }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-variant-numeric: tabular-nums;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      padding: 22px 16px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .header {
+      margin: 4px 2px 20px;
+    }
+    .year-label {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin: 0 0 4px;
+    }
+    h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    /* ── Today ── */
+    .today-date {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+    .stat-box {
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 12px 6px 11px;
+      text-align: center;
+      min-width: 0;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .stat-val.accent { color: var(--accent); }
+    .stat-val .sub {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--muted);
+      margin-left: 2px;
+    }
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .check-btn {
+      width: 100%;
+      min-height: 64px;
+      border: 0;
+      border-radius: 18px;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(91, 55, 232, 0.24);
+      transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .check-btn:active { transform: scale(0.975); }
+    .check-btn.done {
+      background: var(--ok);
+      box-shadow: 0 10px 24px rgba(21, 127, 83, 0.2);
+    }
+    .check-btn:disabled {
+      background: var(--surface-soft);
+      color: var(--muted);
+      box-shadow: none;
+      cursor: default;
+    }
+    .check-hint {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 10px 0 0;
+      min-height: 18px;
+      line-height: 1.4;
+    }
+    .check-hint:empty { display: none; }
+
+    /* ── Calendar ── */
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .cal-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .icon-btn:active { background: var(--accent-soft); }
+    .icon-btn:disabled { opacity: 0.3; cursor: default; }
+
+    .month-strip {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 2px;
+      margin: 0 0 14px;
+    }
+    .month-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      height: 32px;
+      padding: 0;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .month-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .weekdays div:first-child { color: #C24D4D; }
+    .weekdays div:last-child { color: #3F6FC4; }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .day-cell {
+      aspect-ratio: 1 / 1;
+      min-height: 42px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .day-cell:active { transform: scale(0.92); }
+    .day-cell.empty {
+      background: transparent;
+      pointer-events: none;
+    }
+    .day-cell.today {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+    .day-cell.checked {
+      background: var(--accent);
+      color: #fff;
+    }
+    .day-cell.checked.today {
+      box-shadow: inset 0 0 0 2.5px #fff;
+    }
+
+    .foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 18px 0 0;
+      letter-spacing: -0.005em;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(24px);
+      background: #1B1822;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .noscript {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin: 24px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="year-label">2027</div>
+      <h1>출석 체크</h1>
+    </header>
+
+    <noscript><p class="noscript">이 페이지는 자바스크립트를 켜야 사용할 수 있어요.</p></noscript>
+
+    <main id="app">
+      <section class="card" aria-label="오늘 출석">
+        <div id="todayDate" class="today-date">2027년 1월 1일 (금)</div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val accent"><span id="statCount">0</span><span class="sub">/ 365</span></div>
+            <div class="stat-lbl">출석일</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val"><span id="statStreak">0</span><span class="sub">일</span></div>
+            <div class="stat-lbl">연속 출석</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val"><span id="statPercent">0</span><span class="sub">%</span></div>
+            <div class="stat-lbl">달성률</div>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <button id="todayCheckBtn" class="check-btn" type="button">오늘 출석하기</button>
+        <p id="todayHint" class="check-hint">달력에서 지난 날짜도 직접 체크할 수 있어요.</p>
+      </section>
+
+      <section class="card" aria-label="2027년 달력">
+        <div class="cal-head">
+          <div id="calTitle" class="cal-title">2027년 1월</div>
+          <div class="cal-nav">
+            <button id="prevMonth" class="icon-btn" type="button" aria-label="이전 달">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button id="nextMonth" class="icon-btn" type="button" aria-label="다음 달">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="monthStrip" class="month-strip" role="group" aria-label="월 선택"></div>
+        <div class="weekdays" aria-hidden="true">
+          <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+        </div>
+        <div id="daysGrid" class="days-grid"></div>
+      </section>
+
+      <p class="foot">기록은 이 기기 브라우저에 자동 저장돼요.</p>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var YEAR = 2027;
+      var START = '2027-01-01';
+      var END = '2027-12-31';
+      var TOTAL_DAYS = 365;
+      var STORAGE_KEY = 'attendance_2027_local_v1';
+      var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+      var days = loadDays();
+      var toastTimer = null;
+      var todayKey = koreaToday();
+      var activeMonth = initialMonth(todayKey);
+
+      /* ── date helpers (YYYY-MM-DD, no timezone drift) ── */
+      function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+      function koreaToday() {
+        try {
+          var s = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Seoul',
+            year: 'numeric', month: '2-digit', day: '2-digit'
+          }).format(new Date());
+          if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+        } catch (_) {}
+        var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+        return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+      }
+
+      function isInYear(s) {
+        return typeof s === 'string' && /^2027-\d{2}-\d{2}$/.test(s) && s >= START && s <= END;
+      }
+
+      function toDate(s) {
+        var p = s.split('-');
+        return new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
+      }
+      function fromDate(dt) { return dt.toISOString().slice(0, 10); }
+      function addDays(dt, n) {
+        var c = new Date(dt.getTime());
+        c.setUTCDate(c.getUTCDate() + n);
+        return c;
+      }
+
+      function formatKoreanDate(s) {
+        var p = s.split('-');
+        var dt = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
+        return Number(p[0]) + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일 (' + WEEKDAYS[dt.getUTCDay()] + ')';
+      }
+
+      function initialMonth(today) {
+        if (today < START) return 0;
+        if (today > END) return 11;
+        return Number(today.slice(5, 7)) - 1;
+      }
+
+      /* ── storage ── */
+      function loadDays() {
+        var set = new Set();
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return set;
+          var parsed = JSON.parse(raw);
+          var list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.days) ? parsed.days : []);
+          list.forEach(function (d) { if (isInYear(d)) set.add(d); });
+        } catch (_) {}
+        return set;
+      }
+
+      function saveDays() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(days).sort()));
+        } catch (_) {}
+      }
+
+      /* ── stats ── */
+      function computeStreak(set, refDate) {
+        var cursor = toDate(refDate);
+        if (!set.has(fromDate(cursor))) cursor = addDays(cursor, -1);
+        var streak = 0;
+        while (true) {
+          var key = fromDate(cursor);
+          if (key < START || !set.has(key)) break;
+          streak++;
+          cursor = addDays(cursor, -1);
+        }
+        return streak;
+      }
+
+      function formatPercent(count) {
+        var pct = Math.round((count / TOTAL_DAYS) * 1000) / 10;
+        return pct % 1 === 0 ? String(pct) : pct.toFixed(1);
+      }
+
+      /* ── render ── */
+      function render() {
+        todayKey = koreaToday();
+        var inSeason = todayKey >= START && todayKey <= END;
+        var afterSeason = todayKey > END;
+        var anchor = inSeason ? todayKey : (afterSeason ? END : null);
+
+        document.getElementById('todayDate').textContent = formatKoreanDate(anchor || START);
+
+        var count = days.size;
+        var streak = anchor ? computeStreak(days, anchor) : 0;
+        document.getElementById('statCount').textContent = String(count);
+        document.getElementById('statStreak').textContent = String(streak);
+        document.getElementById('statPercent').textContent = formatPercent(count);
+        document.getElementById('progressFill').style.width =
+          Math.min(100, (count / TOTAL_DAYS) * 100) + '%';
+
+        var btn = document.getElementById('todayCheckBtn');
+        var hint = document.getElementById('todayHint');
+        btn.classList.remove('done');
+        btn.disabled = false;
+        btn.removeAttribute('aria-pressed');
+
+        if (!inSeason) {
+          btn.disabled = true;
+          btn.textContent = afterSeason ? '2027년 기록 완료' : '2027년 1월 1일부터 시작해요';
+          hint.textContent = afterSeason
+            ? '달력에서 2027년 기록을 계속 볼 수 있어요.'
+            : '2027년 1월 1일(금)부터 출석할 수 있어요.';
+        } else if (days.has(todayKey)) {
+          btn.classList.add('done');
+          btn.textContent = '✓ 오늘 출석 완료';
+          btn.setAttribute('aria-pressed', 'true');
+          hint.textContent = '버튼을 다시 누르면 오늘 출석이 취소돼요.';
+        } else {
+          btn.textContent = '오늘 출석하기';
+          btn.setAttribute('aria-pressed', 'false');
+          hint.textContent = '달력에서 지난 날짜도 직접 체크할 수 있어요.';
+        }
+
+        renderCalendar();
+      }
+
+      function renderCalendar() {
+        document.getElementById('calTitle').textContent = YEAR + '년 ' + (activeMonth + 1) + '월';
+        document.getElementById('prevMonth').disabled = activeMonth === 0;
+        document.getElementById('nextMonth').disabled = activeMonth === 11;
+
+        var strip = document.getElementById('monthStrip');
+        if (strip.childElementCount !== 12) {
+          strip.textContent = '';
+          for (var m = 0; m < 12; m++) {
+            (function (month) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'month-btn';
+              b.textContent = String(month + 1);
+              b.setAttribute('aria-label', (month + 1) + '월');
+              b.addEventListener('click', function () {
+                activeMonth = month;
+                renderCalendar();
+              });
+              strip.appendChild(b);
+            })(m);
+          }
+        }
+        for (var i = 0; i < strip.children.length; i++) {
+          var on = i === activeMonth;
+          strip.children[i].className = 'month-btn' + (on ? ' active' : '');
+          strip.children[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+
+        var grid = document.getElementById('daysGrid');
+        grid.textContent = '';
+
+        var firstDay = new Date(Date.UTC(YEAR, activeMonth, 1)).getUTCDay();
+        var daysInMonth = new Date(Date.UTC(YEAR, activeMonth + 1, 0)).getUTCDate();
+        var todayInRange = todayKey >= START && todayKey <= END;
+
+        for (var e = 0; e < firstDay; e++) {
+          var blank = document.createElement('div');
+          blank.className = 'day-cell empty';
+          grid.appendChild(blank);
+        }
+
+        for (var day = 1; day <= daysInMonth; day++) {
+          (function (dnum) {
+            var dateStr = YEAR + '-' + pad2(activeMonth + 1) + '-' + pad2(dnum);
+            var checked = days.has(dateStr);
+            var isToday = todayInRange && dateStr === todayKey;
+
+            var cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = 'day-cell' + (isToday ? ' today' : '') + (checked ? ' checked' : '');
+            cell.dataset.date = dateStr;
+            cell.setAttribute('aria-pressed', checked ? 'true' : 'false');
+            cell.setAttribute('aria-label', (activeMonth + 1) + '월 ' + dnum + '일' + (isToday ? ', 오늘' : '') + (checked ? ', 출석 완료' : ''));
+            cell.textContent = String(dnum);
+            cell.addEventListener('click', function () { toggleDate(dateStr); });
+            grid.appendChild(cell);
+          })(day);
+        }
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2000);
+      }
+
+      function toggleDate(dateStr) {
+        if (!isInYear(dateStr)) return;
+        var adding = !days.has(dateStr);
+        if (adding) days.add(dateStr);
+        else days.delete(dateStr);
+        saveDays();
+        render();
+        showToast(adding ? '출석 체크 완료!' : '출석이 취소되었어요.');
+      }
+
+      /* ── events ── */
+      document.getElementById('todayCheckBtn').addEventListener('click', function () {
+        var t = koreaToday();
+        if (t < START || t > END) return;
+        toggleDate(t);
+      });
+
+      document.getElementById('prevMonth').addEventListener('click', function () {
+        if (activeMonth > 0) { activeMonth--; renderCalendar(); }
+      });
+      document.getElementById('nextMonth').addEventListener('click', function () {
+        if (activeMonth < 11) { activeMonth++; renderCalendar(); }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
